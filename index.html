@@ -596,15 +596,26 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
   bar.style.cssText="display:none;max-width:1240px;margin:0 auto;padding:10px 20px;background:#c9b47c;color:#173a30;font-size:14px;font-weight:600;align-items:center;gap:10px;justify-content:space-between";
   bar.innerHTML='<span id="insttxt">📲 BioBellinda uygulamasını telefonunuza ekleyin</span><span style="display:flex;gap:6px"><button id="instgo" class="btn" style="padding:8px 14px;background:#173a30;color:#fff">Yükle</button><button id="instx" class="btn" style="padding:8px 10px;background:transparent;color:#173a30" aria-label="Kapat">✕</button></span>';
   document.querySelector(".trust").after(bar);
-  let dismissed=false; try{dismissed=localStorage.getItem("instx")==="1"}catch(e){}
-  document.getElementById("instx").onclick=()=>{bar.style.display="none";try{localStorage.setItem("instx","1")}catch(e){}};
+  const ua=navigator.userAgent, android=/android/i.test(ua), mobile=ios||android;
+  const inApp=/WhatsApp|FBAN|FBAV|Instagram|; wv\)/i.test(ua);
+  const samsung=/SamsungBrowser/i.test(ua);
+  // ✕ ile kapatılırsa yalnızca bu oturumda gizlenir; bir sonraki açılışta yine görünür
+  let dismissed=false; try{dismissed=sessionStorage.getItem("instx")==="1"}catch(e){}
+  document.getElementById("instx").onclick=()=>{bar.style.display="none";try{sessionStorage.setItem("instx","1")}catch(e){}};
   let deferred=null;
   window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; if(!dismissed) bar.style.display="flex"; });
   document.getElementById("instgo").onclick=async()=>{
-    if(deferred){ deferred.prompt(); await deferred.userChoice; deferred=null; bar.style.display="none"; }
-    else if(ios){ alert("iPhone'da yüklemek için:\n1) Safari'de alttaki Paylaş (□↑) düğmesine dokunun\n2) \"Ana Ekrana Ekle\"yi seçin\n3) \"Ekle\"ye dokunun"); }
+    if(deferred){ deferred.prompt(); await deferred.userChoice; deferred=null; bar.style.display="none"; return; }
+    if(inApp) alert("Uygulamayı yüklemek için sayfayı tarayıcıda açın:\n\nSağ üstteki ⋮ (üç nokta) → \"Chrome'da aç\" (iPhone'da \"Safari'de aç\")\n\nSonra bu sarı şeritteki \"Yükle\" düğmesine tekrar dokunun.");
+    else if(ios) alert("iPhone'da yüklemek için:\n1) Safari'de alttaki Paylaş (□↑) düğmesine dokunun\n2) \"Ana Ekrana Ekle\"yi seçin\n3) \"Ekle\"ye dokunun");
+    else if(samsung) alert("Samsung Internet'te yüklemek için:\n1) Alttaki ☰ menüye dokunun\n2) \"Sayfayı ekle\" → \"Ana ekran\"ı seçin");
+    else alert("Android'de yüklemek için:\n1) Chrome'da sağ üstteki ⋮ (üç nokta) menüye dokunun\n2) \"Uygulamayı yükle\" ya da \"Ana ekrana ekle\"yi seçin\n3) \"Yükle\"ye dokunun");
   };
-  if(ios && !dismissed){ bar.style.display="flex"; document.getElementById("insttxt").textContent="📲 Uygulama olarak ekleyin: Paylaş → Ana Ekrana Ekle"; }
+  if(mobile && !dismissed){
+    bar.style.display="flex";
+    if(inApp) document.getElementById("insttxt").textContent="📲 Uygulamayı yüklemek için sayfayı tarayıcıda açın";
+    else if(ios) document.getElementById("insttxt").textContent="📲 Uygulama olarak ekleyin: Paylaş → Ana Ekrana Ekle";
+  }
   window.addEventListener("appinstalled",()=>{ bar.style.display="none"; });
 })();
 render();
