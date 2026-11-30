@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173a30">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BioBellinda">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>BioBellinda Temizlik ve Kozmetik Ürünleri Sipariş Listesi</title>
+<style>
+:root{--bg:#f2f8f5;--card:#fff;--ink:#14261f;--muted:#5f7369;--line:#dbe9e2;--brand:#14916b;--brand2:#7bd389;--soft:#e3f5ec;--warm:#ff7a45;--shadow:0 6px 20px rgba(20,145,107,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1613;--card:#16211c;--ink:#e8f2ed;--muted:#97aca2;--line:#263830;--brand:#37c995;--brand2:#2f8f63;--soft:#1b3328;--warm:#ff8c5c;--shadow:0 6px 20px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:120px}
+.hero{background:linear-gradient(135deg,#0f7a5a 0%,#14b585 55%,#7bd389 100%);color:#fff;padding:26px 18px 54px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero:before{width:220px;height:220px;right:-60px;top:-70px}
+.hero:after{width:130px;height:130px;left:-40px;bottom:-50px}
+.brandtop{display:inline-block;font-size:34px;font-weight:900;letter-spacing:-.5px;position:relative;margin-bottom:4px;text-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hfoot{margin-top:10px;font-size:11.5px;opacity:.9;position:relative;max-width:560px}
+.hero .chips{margin-top:12px}
+.hero h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.3px;position:relative}
+.hero p{margin:8px 0 0;opacity:.95;font-size:15px;max-width:520px;position:relative}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
+.chips span{background:rgba(255,255,255,.2);backdrop-filter:blur(4px);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.layout{max-width:980px;margin:-34px auto 0;padding:0 14px;display:flex;gap:18px;align-items:flex-start;position:relative}
+.layout main{margin:0;padding:0;flex:1;min-width:0;max-width:680px}
+#side{width:210px;flex:0 0 210px;position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow)}
+#side h4{margin:4px 8px 8px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+#side button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;padding:10px;border-radius:12px;cursor:pointer}
+#side button small{margin-left:auto;color:var(--muted);font-weight:600}
+#side button.on{background:var(--soft);color:var(--brand)}
+.item{position:relative}
+.brandl{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.8px;color:#fff;background:linear-gradient(135deg,#d6246e,#8a2be2);border-radius:6px;padding:2px 8px;margin:0 6px 4px 0;text-transform:uppercase}
+.heart{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#b9c4be;z-index:2}
+.heart.on{color:#e5365b}
+.heart:active{transform:scale(.9)}
+.badge{display:inline-block;background:#fff1de;color:#b45a00;border-radius:99px;padding:2px 8px;font-size:11.5px;font-weight:800;margin-bottom:4px}
+.item .t{padding-right:26px}
+.cm{margin-top:6px}
+.cm .one{background:var(--soft);border-radius:12px;padding:9px 11px;margin:6px 0;font-size:13.5px;line-height:1.4}
+.cm .one b{display:block;font-size:12.5px;color:var(--brand)}
+.cm .empty{color:var(--muted);font-size:13.5px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:12px 0;min-width:0}
+.none{text-align:center;color:var(--muted);padding:30px 10px}
+.cat{margin:18px 0 8px;font-size:15px;font-weight:800;color:var(--brand);background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:99px;justify-self:start;box-shadow:var(--shadow)}
+.cat:first-child{margin-top:4px}
+@media(max-width:760px){
+ .layout{display:block;padding:0}
+ #side{width:auto;position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;border-radius:0;border-left:0;border-right:0;margin:-34px 0 0;padding:8px 10px;-webkit-overflow-scrolling:touch}
+ #side h4{display:none}
+ #side button{width:auto;flex:0 0 auto;white-space:nowrap;background:var(--soft);padding:8px 12px}
+ #side button small{display:none}
+ .layout main{padding:12px 14px 0;max-width:none}
+}
+
+.list{display:grid;gap:12px}
+.item{background:var(--card);border-radius:18px;padding:12px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s}
+.item.has{border-color:var(--brand);transform:scale(1.01)}
+.pic{width:92px;height:104px;border-radius:14px;background:linear-gradient(160deg,var(--soft),#fff0);flex:0 0 92px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pic img{max-width:100%;max-height:100%;object-fit:contain}
+.pic svg{width:56px;height:86px}
+.t{flex:1;min-width:0}
+.n{font-weight:700;line-height:1.25}
+.s{color:var(--muted);font-size:13px;margin-top:2px}
+.d{color:#4a5a52;font-size:12.5px;line-height:1.35;margin:5px 0 2px}
+.pic,.n{cursor:pointer}
+.more{font-size:12px;font-weight:700;color:var(--brand);white-space:nowrap}
+.pd img,.pd svg{display:block;margin:0 auto 8px;max-height:230px;max-width:70%;object-fit:contain}
+.pd h3{margin:10px 0 4px;font-size:14px;color:var(--brand)}
+.pd p{margin:0;font-size:14px;line-height:1.45}
+.pd ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+.pd .warn{background:#fff4e5;color:#8a4b00;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:13px}
+.cl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cl .ci{width:52px;height:60px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;background:var(--soft);border-radius:10px;overflow:hidden}
+.cl .ci img{max-width:100%;max-height:100%;object-fit:contain}
+.cl .ci svg{width:30px;height:46px}
+.cl .cn{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.25}
+.cl .cn small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.cl .step button{width:32px;height:32px;font-size:19px}
+.cl .rm{border:0;background:transparent;color:#c0392b;font-size:18px;cursor:pointer;padding:4px}
+.ctot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:12px 0 2px}
+.free{background:#fff4e5;color:#8a4b00;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;margin-top:8px}
+.free.ok{background:#e3f7ec;color:#0f7a5a}
+.cnote{color:var(--muted);font-size:12.5px;margin-top:4px}
+.foot{max-width:980px;margin:18px auto 110px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);width:calc(100% - 28px)}
+.foot h3{margin:0 0 8px;font-size:16px;color:var(--brand)}
+.ci2{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ci2 span{color:var(--muted)}
+.ci2 a{color:var(--brand);font-weight:800;text-decoration:none}
+.fnote{margin:10px 0 0;color:var(--muted);font-size:12.5px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}
+.price{font-weight:800;font-size:20px;color:var(--brand);white-space:nowrap}
+.add{border:0;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:700;font-size:15px;padding:10px 16px;cursor:pointer;box-shadow:0 4px 12px rgba(20,145,107,.35)}
+.add:active{transform:scale(.95)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:38px;height:38px;border-radius:12px;border:0;background:var(--soft);color:var(--brand);font-size:22px;font-weight:700;cursor:pointer}
+.step b{min-width:22px;text-align:center;font-size:18px}
+.bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:linear-gradient(135deg,#0f7a5a,#14b585);color:#fff;border-radius:18px;padding:12px 16px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:660px;margin:0 auto}
+.bar.on{display:block;animation:pop .25s}
+@keyframes pop{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar small{opacity:.9;display:block;font-size:13px}
+.btn{border:0;border-radius:12px;background:#fff;color:#0f7a5a;font-weight:800;font-size:16px;padding:12px 18px;cursor:pointer}
+.btn.dark{background:var(--brand);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+dialog{max-height:90vh;overflow-y:auto;border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:18px;width:min(520px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 10px;font-size:20px}
+dialog label.l{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+dialog input[type=text],dialog input:not([type=radio]),dialog textarea{width:100%;font:inherit;font-size:16px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sum{margin:8px 0;border-top:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pay{display:flex;gap:10px;flex-wrap:wrap}
+.pay label{display:flex;align-items:center;gap:8px;background:var(--soft);padding:12px;border-radius:12px;flex:1;min-width:140px;font-size:15px;cursor:pointer}
+.pay input{width:auto}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.wa{background:#25d366;color:#fff;text-decoration:none;display:inline-block}
+.note{color:var(--muted);font-size:12.5px;margin:16px 4px}
+
+/* ===== Yeni tasarım ===== */
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1d2a26;--muted:#69756f;--line:#e7e2d8;--brand:#1f5c4b;--brand2:#2f7a63;--soft:#efece4;--warm:#b8893b;--shadow:0 1px 2px rgba(29,42,38,.06),0 6px 18px rgba(29,42,38,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#121917;--card:#1a2420;--ink:#ecf1ee;--muted:#9aa9a2;--line:#2a3833;--brand:#5fbf9d;--brand2:#4aa886;--soft:#222e29;--warm:#d4a959;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}}
+body{font:15.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px}
+.hero{background:#173a30;color:#f4f1e8;padding:38px 20px 34px;overflow:visible;position:static}
+.hero:before,.hero:after{display:none}
+.hw{max-width:1240px;margin:0 auto}
+.brandtop{font:600 13px/1 -apple-system,"Segoe UI",sans-serif;letter-spacing:.32em;color:#c9b47c;text-shadow:none;margin:0 0 14px;display:block}
+.hero h1{font:400 clamp(26px,4.6vw,40px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:0;max-width:720px;color:#fff}
+.hero p{margin:12px 0 0;font-size:15.5px;opacity:.85;max-width:560px}
+.trust{background:var(--card);border-bottom:1px solid var(--line)}
+.tw{max-width:1240px;margin:0 auto;padding:11px 20px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--muted);font-weight:500}
+.tw span{position:relative;padding-left:15px}
+.tw span:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--warm)}
+.hfoot{max-width:1240px;margin:0 auto;padding:10px 20px 0;font-size:12px;color:var(--muted);opacity:1}
+.hw2{max-width:760px}
+.layout{max-width:1240px;margin:18px auto 0;padding:0 20px;gap:28px}
+.layout main{max-width:none}
+#side{width:220px;flex:0 0 220px;top:16px;border-radius:12px;padding:10px;box-shadow:var(--shadow)}
+#side h4{font-size:11px;letter-spacing:.14em}
+#side button{font-weight:500;font-size:14.5px;border-radius:8px;padding:9px 10px}
+#side button.on{background:var(--brand);color:#fff}
+#side button.on small{color:rgba(255,255,255,.8)}
+.search{border-radius:10px;box-shadow:none;margin-bottom:12px}
+.search span{color:var(--muted);font-size:20px}
+.bundle{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;width:100%;margin:0 0 18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.bundle .bt{font:400 19px/1.2 Georgia,"Times New Roman",serif;grid-column:1}
+.bundle .bs2{grid-column:1;color:var(--muted);font-size:13.5px}
+.bundle .bgo{grid-column:2;grid-row:1/3;font-weight:600;font-size:14px;color:var(--brand);white-space:nowrap}
+.bundle:hover{border-color:var(--warm)}
+.list{grid-template-columns:1fr;gap:14px}
+.cat{grid-column:1/-1;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:0 0 8px;margin:26px 0 2px;font:400 22px/1.2 Georgia,"Times New Roman",serif;color:var(--ink);justify-self:stretch}
+.cat:first-child{margin-top:2px}
+.item{border-radius:12px;padding:12px;gap:14px;align-items:stretch;box-shadow:var(--shadow);border:1px solid var(--line);transition:border-color .15s,box-shadow .15s;transform:none}
+.item:hover{border-color:#cfc8b8}
+.item.has{border-color:var(--brand);transform:none;box-shadow:0 0 0 1px var(--brand),var(--shadow)}
+.item.launch{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm),var(--shadow)}
+.pic{width:104px;height:120px;flex:0 0 104px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.pic{background:#f4f2ec}}
+.t{display:flex;flex-direction:column}
+.n{font-weight:600;font-size:15px;line-height:1.3}
+.s{font-size:13px}
+.d{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{font-weight:600;color:var(--brand)}
+.row{margin-top:auto;padding-top:10px}
+.price{font:600 19px/1 -apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.badge{background:var(--soft);color:var(--ink);border-radius:4px;padding:3px 8px;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.badge{align-self:flex-start}.add{white-space:nowrap}.lp{display:block;margin-top:5px;font-size:11px;font-weight:600;color:var(--warm);letter-spacing:.02em}.badge.lb{background:var(--warm);color:#fff}
+.heart{top:10px;right:10px;width:32px;height:32px;box-shadow:none;border:1px solid var(--line);background:var(--card);font-size:17px}
+.add{border-radius:8px;background:var(--brand);color:#fff;box-shadow:none;font-weight:600;font-size:14px;padding:10px 14px}
+.add:hover{background:var(--brand2)}
+.step button{border-radius:8px;width:34px;height:34px;background:var(--soft);color:var(--ink)}
+.bar{background:#173a30;border-radius:12px;max-width:720px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.btn{border-radius:8px;font-weight:600;font-size:15px}
+.btn.dark{background:var(--brand);color:#fff}
+.bar .btn{background:#fff;color:#173a30}
+dialog{border-radius:14px}
+dialog h2{font:400 22px/1.2 Georgia,"Times New Roman",serif}
+.pay label,.cm .one,.pd .warn{border-radius:8px}
+.foot{border-radius:12px}
+@media(min-width:760px){
+ .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .item{flex-direction:column;gap:10px}
+ .pic{width:100%;height:auto;aspect-ratio:1/1;flex:none}
+ .pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+ .item .t{padding-right:0}
+ .d{-webkit-line-clamp:2}
+}
+@media(min-width:1100px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:759px){
+ .hero{padding:28px 18px 26px}
+ .tw,.hfoot,.layout{padding-left:16px;padding-right:16px}
+ .layout{margin-top:0;display:block}
+ #side{width:auto;flex:none;margin:0 -16px;border-radius:0;padding:8px 12px;background:var(--card);border-width:0 0 1px;box-shadow:none;top:0}
+ #side button{background:transparent;border:1px solid var(--line);padding:7px 13px;border-radius:99px;font-size:14px}
+ #side button.on{border-color:var(--brand)}
+ .layout main{padding:14px 0 0}
+ .cat{font-size:20px}
+}
+/* iPhone çentik / Android durum çubuğu güvenli alanı */
+.hero{padding-top:calc(28px + env(safe-area-inset-top))}
+@media(max-width:759px){#side{top:0;padding-top:calc(8px + env(safe-area-inset-top))}}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hw">
+  <div class="brandtop">BIOBELLINDA</div>
+  <h1>Doğa dostu, etkili ve temiz formüller</h1>
+  <p>Orijinal BioBellinda ürünleri. Ürünleri seçin, siparişinizi WhatsApp'tan iletin.</p>
+</div></header>
+<div class="trust"><div class="tw"><span>Orijinal ürün</span><span>WhatsApp ile sipariş</span><span>Havale / Nakit</span><span>İstanbul dışı 7-10 iş günü</span><span>2000 ₺ ve üzeri siparişte ücretsiz kargo</span></div></div>
+<div class="hfoot"><div class="hw2">Birçok üründe klor, amonyak, fosfat ve paraben bulunmaz; vegan sertifikalı seçenekler vardır. Ürün etiketlerinde ve ürün sayfalarında belirtildiği şekilde; ayrıntı için ürün detayına bakınız.</div></div>
+<div class="layout">
+<aside id="side" aria-label="Kategoriler"></aside>
+<main>
+  <div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Ürün ara… (örn. sabun, çamaşır, banyo)" autocomplete="off" enterkeyhint="search"></div>
+  <button id="bopen" class="bundle"><span class="bt">Kendi paketini oluştur</span><span class="bs2">İstediğin 3 ürünü seç, paket fiyatında %10 indirim kazan</span><span class="bgo">Paketi oluştur →</span></button>
+  <div class="list" id="list"></div>
+  <p class="note">Fiyatlar birim fiyattır (KDV dahil). Ödeme: havale/EFT veya nakit. <b>2000 TL ve üzeri siparişlerde kargo ücretsizdir.</b> <b>İstanbul dışı siparişlerde ödeme yalnızca havale/EFT ile yapılır; ürünler 7-10 iş gününde teslim edilir.</b> <a href="#" id="alink" style="color:var(--brand);font-weight:700">Hakkımızda</a> · Yeni ürünler talebe göre eklenir; aradığınız ürün yoksa sipariş notuna yazabilirsiniz.</p>
+</main>
+</div>
+<footer class="foot" id="contact">
+  <h3>📞 İletişim</h3>
+  <div class="ci2"><span>Telefon / WhatsApp</span><a href="tel:+905529410590">0552 941 05 90</a></div>
+  <div class="ci2"><span>WhatsApp sipariş hattı</span><a id="fwa" target="_blank" rel="noopener" href="#">Mesaj gönder</a></div>
+  <p class="fnote">Bu site, BioBellinda ürünlerini satan bağımsız girişimcinin sipariş sayfasıdır; BioBellinda'nın resmi internet sitesi değildir.</p>
+</footer>
+
+<div class="bar" id="bar"><div class="in"><div><b id="bcount"></b><small id="btotal"></small></div><button class="btn" id="open">Sepeti gör →</button></div></div>
+
+<dialog id="adlg">
+  <div class="pd about">
+    <h2 style="margin:0 0 4px">Hakkımızda</h2>
+    <h3>Biz kimiz?</h3>
+    <p>Biz, BioBellinda ürünlerini satan bağımsız girişimcileriz. Bu sayfa BioBellinda'nın resmi internet sitesi değildir; ürünler orijinal BioBellinda ürünleridir ve siparişleriniz doğrudan bizimle WhatsApp üzerinden netleşir.</p>
+    <h3>BioBellinda kimdir?</h3>
+    <p>Merkezi Kocaeli'de olan BioBellinda; temizlik, kozmetik, kişisel bakım ve takviye edici ürünler üreten ve satan bir markadır. Ürünlerini doğal içerikli, çevreye ve insan sağlığına duyarlı olarak tanıtır; vegan ve ekolojik sertifikalı ürünlere sahip olduğunu belirtir.</p>
+    <h3>Ne zamandan beri var?</h3>
+    <ul>
+      <li><b>1996:</b> İlk temizlik ürünlerinin üretimiyle sektöre giriş</li>
+      <li><b>2006:</b> Network marketing sektöründe hizmet vermeye başlama</li>
+      <li><b>2008:</b> Temizliğin yanı sıra kozmetik ürünlerinin üretimi ve satışı</li>
+      <li><b>2010:</b> Kocaeli'de modern üretim tesisinin açılması</li>
+      <li><b>2013:</b> Almanya'da lojistik ve operasyon merkezinin kurulması, Avrupa'da satış</li>
+      <li><b>2024:</b> Hizmet verilen ülke sayısının 41'e ulaşması</li>
+    </ul>
+    <p style="margin-top:6px;color:var(--muted);font-size:12.5px">Bilgiler BioBellinda'nın kendi tanıtım sayfasına dayanmaktadır; “çeyrek asırlık” bir geçmiş vurgulanır.</p>
+    <h3>Ürünlerin genel özellikleri</h3>
+    <ul>
+      <li>Birçok temizlik ürününde klor, amonyak, fosfat ve paraben bulunmaz (ürün etiketlerinde belirtildiği şekilde)</li>
+      <li>Konsantre formüller: az ürünle çok temizlik, ekonomik kullanım</li>
+      <li>Ürün sayfalarında bazı ürünler için biyolojik olarak çözünür ve hayvanlar üzerinde test edilmemiş olduğu belirtilir</li>
+      <li>Banyo, mutfak, çamaşır, genel temizlik ve kişisel bakım olmak üzere farklı ihtiyaçlara yönelik ürünler</li>
+      <li>Aloe vera, yeşil çay gibi bitkisel içerikli ürünler de bulunur (ürün detayına bakınız)</li>
+    </ul>
+    <h3>Teslimat ve ödeme</h3>
+    <p>İstanbul dışı siparişlerde ödeme yalnızca havale/EFT ile yapılır; ürünler 7-10 iş gününde teslim edilir. Sorularınız için WhatsApp'tan bize yazabilirsiniz.</p>
+  </div>
+  <div class="actions"><button class="btn ghost" id="aclose">Kapat</button><a class="btn wa" id="awa" target="_blank" rel="noopener" href="#">💬 WhatsApp'tan yaz</a></div>
+</dialog>
+
+<dialog id="pdlg"><div class="pd" id="pbody"></div><div class="actions"><button class="btn ghost" id="pclose">Kapat</button><button class="btn dark" id="padd">+ Sepete ekle</button></div></dialog>
+
+<dialog id="bdlg">
+  <h2 style="margin:0 0 2px">🎁 Kendi paketini oluştur</h2>
+  <p style="color:var(--muted);margin:0 0 8px;font-size:14px">İstediğin <b>3 ürünü</b> seç (aynı üründen birden fazla da seçebilirsin). Paket fiyatında <b>%10 indirim</b> uygulanır.</p>
+  <input id="bq" type="search" placeholder="Ürün ara…" autocomplete="off" style="width:100%;margin-bottom:8px">
+  <div id="bl" style="max-height:44vh;overflow-y:auto"></div>
+  <div id="bs" style="margin-top:10px;padding:10px;border-radius:12px;background:var(--soft);font-size:14px"></div>
+  <div class="actions"><button class="btn ghost" id="bx">Vazgeç</button><button class="btn dark" id="bok" disabled>Sepete ekle</button></div>
+</dialog>
+<dialog id="cdlg">
+  <h2>🛒 Sepetiniz</h2>
+  <div id="cbody"></div>
+  <div class="actions">
+    <button class="btn ghost" id="ccont">Alışverişe devam</button>
+    <button class="btn dark" id="cgo">Ödemeye geç →</button>
+  </div>
+</dialog>
+
+<dialog id="ann" style="max-width:340px;text-align:center;border:0;border-radius:20px;padding:22px">
+  <div style="font-size:42px">🎁</div>
+  <h2 style="margin:6px 0">Yeni avantajlı paketler eklendi!</h2>
+  <p style="color:#555;margin:0 0 14px">Hediye sabunlu ikili paketler ve avantajlı fırsat paketleri yayında. Hediyeni kaçırma!</p>
+  <button class="btn dark" id="annGo" style="width:100%">Paketleri gör →</button>
+  <button class="btn ghost" id="annX" style="width:100%;margin-top:8px">Sonra</button>
+</dialog>
+<dialog id="lg" style="max-width:360px;border:0;border-radius:20px;padding:22px">
+  <h2 style="margin:0 0 4px">Giriş yapın</h2>
+  <p style="color:#555;margin:0 0 12px;font-size:14px">Siparişi tamamlamadan önce adınızı ve telefonunuzu girin. Bilgileriniz bu telefonda hatırlanır, bir daha sorulmaz.</p>
+  <label class="l" for="lgn">Adınız Soyadınız</label><input id="lgn" autocomplete="name">
+  <label class="l" for="lgp">Telefon</label><input id="lgp" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx">
+  <div id="lge" style="color:#b42318;font-size:13px;margin-top:6px;min-height:16px"></div>
+  <button class="btn dark" id="lgok" style="width:100%;margin-top:6px">Giriş yap ve devam et →</button>
+  <button class="btn ghost" id="lgx" style="width:100%;margin-top:8px">Vazgeç</button>
+</dialog>
+<dialog id="dlg">
+  <h2>Teslimat ve ödeme</h2>
+  <div class="sum" id="sum"></div>
+  <label class="l" for="nm">Adınız Soyadınız</label><input id="nm" autocomplete="name">
+  <label class="l" for="ph">Telefon</label><input id="ph" inputmode="tel" autocomplete="tel">
+  <label class="l" for="ad">Teslimat adresi / not</label><textarea id="ad" rows="3"></textarea>
+  <label class="l">Ödeme yöntemi</label>
+  <div class="pay"><label><input type="radio" name="pay" value="Havale / EFT" checked> Havale / EFT</label><label><input type="radio" name="pay" value="Nakit"> Nakit (teslimatta)</label></div>
+  <div id="payinfo" style="color:var(--muted);font-size:13px;margin-top:8px"></div>
+  <div style="color:#0f7a5a;font-size:13px;margin-top:6px;font-weight:600">🚚 İstanbul dışı siparişlerde yalnızca havale/EFT geçerlidir; teslimat 7-10 iş günüdür.</div>
+  <div class="actions">
+    <button class="btn ghost" id="close">← Sepete dön</button>
+    <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp ile gönder</a>
+  </div>
+</dialog>
+
+<script>
+// Satıcının WhatsApp numarası. IBAN bu sitede asla gösterilmez; havale bilgisi onaydan sonra WhatsApp'tan paylaşılır.
+const WHATSAPP = "905529410590";
+const PRODUCTS = [
+  {id:"camasir", n:"3X Ultra Konsantre Çamaşır Beyazlatıcı", s:"750 g", p:299.99, c:"#3aa0ff", img:"img/camasir.jpg", d:"Beyaz çamaşırları ağartır, lekeleri giderir."},
+  {id:"berdokulme", n:"Berenis Bitki Özlü Şampuan (Saç Dökülmesine Karşı)", s:"290 ml", p:1548.99, c:"#12a58e", img:"img/berenis_dokulme.jpg", d:"Biberiye, ada çayı ve lavanta yağları içeren, dökülmeyi azaltmaya yardımcı şampuan."},
+  {id:"berkepek", n:"Berenis Bitki Özlü Şampuan (Kepek Oluşumuna Karşı)", s:"290 ml", p:785.99, c:"#2aa7c9", img:"img/berenis_kepek.jpg", d:"Biberiye, lavanta, paçuli ve sardunya yağları içeren kepeğe karşı bitki özlü şampuan."},
+  {id:"ik_leke", n:"İkili Paket: 3X Ultra Konsantre Leke Çıkarıcı Sprey x2 + Hediye 20 g Kolajen Sabun", s:"2 ürün + hediye sabun", p:579.99, c:"#14916b", img:"img/ik_leke.jpg", d:"Ayrı ayrı 599,98 ₺ iken paketle 579,99 ₺"},
+  {id:"ik_camasir", n:"İkili Paket: 3X Ultra Konsantre Çamaşır Beyazlatıcı x2 + Hediye 20 g Kolajen Sabun", s:"2 ürün + hediye sabun", p:579.99, c:"#14916b", img:"img/ik_camasir.jpg", d:"Ayrı ayrı 599,98 ₺ iken paketle 579,99 ₺"},
+  {id:"ik_wc", n:"İkili Paket: Wc & Banyo Temizleyici x2 + Hediye 20 g Kolajen Sabun", s:"2 ürün + hediye sabun", p:719.99, c:"#14916b", img:"img/ik_wc.jpg", d:"Ayrı ayrı 739,98 ₺ iken paketle 719,99 ₺"},
+  {id:"ik_genel", n:"İkili Paket: Genel Temizlik (Çiçek Kokulu) x2 + Hediye 20 g Kolajen Sabun", s:"2 ürün + hediye sabun", p:679.99, c:"#14916b", img:"img/ik_genel.jpg", d:"Ayrı ayrı 699,98 ₺ iken paketle 679,99 ₺"},
+  {id:"ik_firin", n:"İkili Paket: Doğal Fırın ve Yanmış Yağ Temizleyici x2 + Hediye 20 g Kolajen Sabun", s:"2 ürün + hediye sabun", p:559.99, c:"#14916b", img:"img/ik_firin.jpg", d:"Ayrı ayrı 579,98 ₺ iken paketle 559,99 ₺"},
+  {id:"ik_mineralli", n:"İkili Paket: Doğal Mineralli Krem Temizleyici x2 + Hediye 20 g Kolajen Sabun", s:"2 ürün + hediye sabun", p:579.99, c:"#14916b", img:"img/ik_mineralli.jpg", d:"Ayrı ayrı 599,98 ₺ iken paketle 579,99 ₺"},
+  {id:"probio", n:"ProBioPlus Probiyotikli Temizleyici", s:"700 ml", p:599.99, c:"#0f9a73", img:"img/probio.jpg", d:"Yeni! Faydalı bakteriler (probiyotik) içeren doğal probiyotikli yüzey temizleyici."},
+  {id:"p3x", n:"İkili 3X Paketi: Çamaşır Beyazlatıcı + Leke Çıkarıcı Sprey", s:"2 ürün", p:559.99, c:"#14916b", img:"img/p3x.jpg", d:"Ayrı ayrı 599,98 ₺ iken paketle 559,99 ₺"},
+  {id:"sp3", n:"3'lü Sprey Paketi: Leke Çıkarıcı + Yağ & Kir + Duşakabin & Armatür", s:"3 sprey", p:829.99, c:"#14916b", img:"img/sp3.jpg", d:"Ayrı ayrı 902,97 ₺ iken paketle 829,99 ₺"},
+  {id:"sp2", n:"İkili Sprey Paketi: Yağ & Kir + Pas & Kireç Temizleyici", s:"2 sprey", p:639.99, c:"#14916b", img:"img/sp2.jpg", d:"Ayrı ayrı 687,98 ₺ iken paketle 639,99 ₺"},
+  {id:"elkrem_gliserin", n:"El Bakım Kremi (Gliserin & E Vitamini)", s:"75 ml", p:297.99, c:"#14b8a6", img:"img/elkrem_gliserin.jpg", d:"Gliserin ve E vitaminli, yapışkanlık bırakmayan günlük el kremi."},
+  {id:"elkrem_zeytin", n:"El Bakım Kremi (Zeytinyağlı)", s:"75 ml", p:297.99, c:"#84a85b", img:"img/elkrem_zeytin.jpg", d:"Zeytinyağı içeriğiyle uzun süreli nemlendirme sunan el kremi."},
+  {id:"dismacunu_cocuk", n:"Florürsüz Çocuk Diş Macunu (Nar Aromalı)", s:"100 g", p:437.99, c:"#e0457b", img:"img/dismacunu_cocuk.jpg", d:"Xylitol bileşenli, florürsüz, nar aromalı çocuk diş macunu."},
+  {id:"sivisabun_sweet", n:"Doğal Sıvı El Sabunu Sweet", s:"750 ml", p:627.99, c:"#e0457b", img:"img/sivisabun_sweet.jpg", d:"Çiçek kokulu, gliserin içerikli konsantre sıvı el sabunu."},
+  {id:"sivisabun_citrus", n:"Doğal Sıvı El Sabunu Citrus", s:"750 ml", p:627.99, c:"#f59e0b", img:"img/sivisabun_citrus.jpg", d:"Turunç kokulu, canlandırıcı konsantre sıvı el sabunu."},
+  {id:"sivisabun_deepblue", n:"Doğal Sıvı El Sabunu Deep Blue", s:"750 ml", p:627.99, c:"#0e7490", img:"img/sivisabun_deepblue.jpg", d:"Okyanus ferahlığında, canlandırıcı konsantre sıvı el sabunu."},
+  {id:"bbcream", n:"BB Cream Medium (SPF 20+)", s:"50 ml", p:457.99, c:"#c08a63", img:"img/bbcream.jpg", d:"Cilt tonunu eşitleyen, SPF 20+ korumalı, nemlendirici BB krem."},
+  {id:"aha_bha", n:"AHA + BHA Peeling Serum", s:"30 ml", p:537.99, c:"#4338ca", img:"img/aha_bha.jpg", d:"%10 AHA + %2 BHA içeren, ölü hücreleri arındıran peeling serum."},
+  {id:"gunes_krem", n:"Yaşlanma & Leke Karşıtı Güneş Kremi SPF 50+", s:"50 ml", p:557.99, c:"#f59e0b", img:"img/gunes_krem.jpg", d:"Çok yüksek UVA/UVB korumalı, yağsız formüllü, mat görünümlü güneş kremi."},
+  {id:"gunes_cocuk", n:"Çocuk Güneş Losyonu SPF 50+", s:"200 ml", p:1269.99, c:"#ec7fb0", img:"img/gunes_cocuk.jpg", d:"E vitaminli, çok yüksek UVA/UVB korumalı çocuk güneş losyonu."},
+  {id:"gunes_losyon", n:"Güneş Losyonu SPF 30+", s:"200 ml", p:497.99, c:"#d946a8", img:"img/gunes_losyon.jpg", d:"Gliserin ve Provitamin B5 içerikli, yüksek UVA/UVB korumalı güneş losyonu."},
+  {id:"el_tirnak_balmi", n:"Nemlendirici El & Tırnak Balmı (Limon Yağlı)", s:"15 ml", p:495.99, c:"#e5d84a", img:"img/el_tirnak_balmi.jpg", d:"Limon yağlı, nemlendirici el ve tırnak balmı."},
+  {id:"vitc_serum", n:"Vitamin C Serum (Prebiyotik Etkili)", s:"30 ml", p:557.99, c:"#f97316", img:"img/vitc_serum.jpg", d:"Vitamin C, B3 ve hyaluronik asit içeren, gece ve gündüz kullanılabilen serum."},
+  {id:"kolajen_serum", n:"Kolajen Serum Anti Aging", s:"30 ml", p:577.99, c:"#1d4ed8", img:"img/kolajen_serum.jpg", d:"Hidrolize kolajen, hyaluronik asit ve niasinamid içeren yaşlanma karşıtı serum."},
+  {id:"hyaluronic_krem", n:"Hyaluronic Yaşlanma Karşıtı Gündüz Kremi (35+)", s:"50 ml", p:497.99, c:"#7e3f8f", img:"img/hyaluronic_krem.jpg", d:"Hyaluronik asit, A ve E vitamini içeren, güneş koruyucu etkili gündüz kremi."},
+  {id:"parlatici", n:"Bulaşık Makinesi Parlatıcısı", s:"650 ml", p:477.99, c:"#f97316", img:"img/parlatici.jpg", d:"Su lekelerini ve çizilme riskini azaltmaya yardımcı, parlaklık veren makine parlatıcısı."},
+  {id:"oto_sampuan", n:"Doğal Oto Şampuanı", s:"750 ml", p:477.99, c:"#0f9a73", img:"img/oto_sampuan.jpg", d:"Kısa sürede köpüren, parlak ve pürüzsüz yüzey bırakan oto şampuanı."},
+  {id:"oksijenli", n:"Doğal Oksijenli Çamaşır Suyu (Klorsuz)", s:"700 ml", p:377.99, c:"#0f9a73", img:"img/oksijenli.jpg", d:"Aktif oksijen teknolojili, klorsuz formüllü çok amaçlı temizleyici."},
+  {id:"corek", n:"Esbab Çörek Otu Yağı (Kapsül)", s:"60 kapsül", p:957.99, c:"#2563eb", img:"img/corek.jpg", d:"Soğuk sıkım çörek otu yağı içeren takviye edici gıda."},
+  {id:"aspir", n:"Esbab Aspir Yağı (Kapsül)", s:"60 kapsül", p:957.99, c:"#dc2626", img:"img/aspir.jpg", d:"Omega 6 ve Omega 9 içeren soğuk sıkım aspir yağı kapsülü."},
+  {id:"cvit", n:"Esbab C Vitamini (Kapsül)", s:"30 kapsül · 500 mg", p:897.99, c:"#f97316", img:"img/cvit.jpg", d:"C vitamini içeren takviye edici gıda."},
+  {id:"b12", n:"Esbab B12 Vitamini (Kapsül)", s:"30 kapsül · 1000 mcg", p:857.99, c:"#16a34a", img:"img/b12.jpg", d:"B12 vitamini içeren takviye edici gıda."},
+  {id:"ruseym", n:"Esbab Rüşeym Yağı (Kapsül)", s:"60 kapsül", p:1157.99, c:"#ea580c", img:"img/ruseym.jpg", d:"Omega 3, 6, 9 ile A, B1 ve E vitaminleri içeren takviye edici gıda."},
+  {id:"demir", n:"Esbab Demir (Kapsül)", s:"Takviye edici gıda", p:897.99, c:"#b91c1c", img:"img/demir.jpg", d:"Demir içeren takviye edici gıda."},
+  {id:"dus_cay", n:"Çay Ağacı Özlü Duş Jeli", s:"370 ml", p:627.99, c:"#16a34a", img:"img/dus_cay.jpg", d:"Çay ağacı ekstraktı, gliserin ve D-Panthenol içeren duş jeli."},
+  {id:"keratin_sampuan", n:"Onarıcı Keratin Şampuan", s:"250 ml", p:1003.99, c:"#b8860b", img:"img/keratin_sampuan.jpg", d:"Keratin kompleksi ve provitamin B5 içeren, yıpranmış saçlar için onarıcı bakım şampuanı."},
+  {id:"sarimsak", n:"Berenis Sarımsak Özlü Şampuan", s:"290 ml", p:785.99, c:"#16a34a", img:"img/sarimsak.jpg", d:"Sarımsak özü, arjinin, ginseng ve biotin içeren şampuan."},
+  {id:"aynisefa_sampuan", n:"Berenis Aynısefa & Kantaron Özlü Şampuan", s:"290 ml", p:785.99, c:"#f59e0b", img:"img/aynisefa_sampuan.jpg", d:"Aynısefa ve kantaron özlü, saç ve saç derisi için nazik bakım şampuanı."},
+  {id:"kolajen_sampuan", n:"Kolajen & Hyaluronic Nem Şampuan", s:"250 ml", p:785.99, c:"#9333ea", img:"img/kolajen_sampuan.jpg", d:"Zayıf ve kuru saçlar için kolajen ve hyaluronic acid içeren dolgunlaştırıcı şampuan."},
+  {id:"bulasik_temizleyici", n:"Bulaşık Makinesi Temizleyici", s:"50 g x 2", p:352.99, c:"#2563eb", img:"img/bulasik_temizleyici.jpg", d:"Bulaşık makinesindeki yağ ve kireç kalıntıları için kokusuz, tek kullanımlık temizleyici."},
+  {id:"aynisefa_krem", n:"Aynısefa & Kantaron Özlü Cilt Bakım Kremi", s:"75 g", p:497.99, c:"#f59e0b", img:"img/aynisefa_krem.jpg", d:"Aynısefa, kantaron, pre-postbiyotik kompleks ve E vitamini içeren cilt bakım kremi."},
+  {id:"sasy_sprey", n:"Sasy Işıltılı Vücut Spreyi", s:"100 ml", p:477.99, c:"#d4a437", img:"img/sasy_sprey.jpg", d:"Çiçeksi ve meyve notalı hafif parfümsü kokulu ışıltılı vücut spreyi."},
+  {id:"aydinlatici_krem", n:"Aydınlatıcı Krem", s:"50 ml", p:749.99, c:"#b45309", img:"img/aydinlatici_krem.jpg", d:"Glycolic acid (AHA), E ve A vitaminleri içeren aydınlatıcı krem."},
+  {id:"atkestanesi_krem", n:"Doğal At Kestanesi Vücut Kremi", s:"200 ml", p:1399.99, c:"#7c2d12", img:"img/atkestanesi_krem.jpg", d:"At kestanesi özü ve biberiye yağı içeren vücut kremi."},
+  {id:"deo_grek", n:"Grek Deo Roll-On (Erkek)", s:"50 ml", p:199.99, c:"#eab308", img:"img/deo_grek.jpg", d:"Doğal içerikli erkek roll-on; hızlı kuruyan, 24 saat etkili koruma."},
+  {id:"deo_ahfa", n:"Ahfa Deo Roll-On (Kadın)", s:"50 ml", p:199.99, c:"#a21caf", img:"img/deo_ahfa.jpg", d:"Doğal içerikli kadın roll-on; hızlı kuruyan, 24 saat etkili koruma."},
+  {id:"deo_sasyblack", n:"Sasy Black Antiperspirant Deo Roll-On (Kadın)", s:"50 ml", p:199.99, c:"#111827", img:"img/deo_sasyblack.jpg", d:"Doğal içerikli kadın roll-on; hızlı kuruyan, 24 saat etkili koruma."},
+  {id:"deo_sasypink", n:"Sasy Pink Antiperspirant Deo Roll-On (Kadın)", s:"50 ml", p:199.99, c:"#f472b6", img:"img/deo_sasypink.jpg", d:"Doğal içerikli kadın roll-on; hızlı kuruyan, 24 saat etkili koruma."},
+  {id:"masaj", n:"Masaj Losyonu", s:"50 ml", p:599.99, c:"#2563eb", img:"img/masaj.jpg", d:"Biberiye, okaliptüs ve kış yeşili yağları içeren roll-on masaj losyonu."},
+  {id:"paket3", n:"3'lü Paket: Fırın + Pas & Kireç + 3X Çamaşır Beyazlatıcı", s:"3 ürün", p:829.99, c:"#14916b", img:"img/paket3.jpg", d:"Ayrı ayrı 924,97 ₺ iken paketle 829,99 ₺"},
+  {id:"paket2", n:"İkili Paket: Fırın + Pas & Kireç Temizleyici", s:"2 ürün", p:579.99, c:"#14916b", img:"img/paket2.jpg", d:"Ayrı ayrı 624,98 ₺ iken paketle 579,99 ₺"},
+  {id:"gentleman", n:"Gentleman Erkek Şampuanı & Duş Jeli", s:"290 ml", p:873.99, c:"#1f6f5c", img:"img/gentleman.jpg", d:"Şampuan, saç kremi ve duş jeli bir arada; mentol ferahlığı."},
+  {id:"leke2", n:"2'li 3X Leke Çıkarıcı Sprey Seti", s:"100 ml x 2", p:334.99, c:"#ff7a45", img:"img/leke2.jpg", d:"Çantada ve evde pratik: iki adet 100 ml leke çıkarıcı sprey."},
+  {id:"leke",    n:"3X Ultra Konsantre Leke Çıkarıcı Sprey", s:"450 ml", p:299.99, c:"#ff7a45", img:"img/leke.jpg", d:"Halı, koltuk ve kumaş lekelerine karşı güçlü sprey."},
+  {id:"dusakabin", n:"Duşakabin & Armatür Temizleyici Sprey", s:"450 ml", p:249.99, c:"#e5483c", img:"img/dusakabin.jpg", d:"Kireç, sabun ve su lekelerini çözer; kirlenmeyi geciktirir, parlatır."},
+  {id:"firin",   n:"Doğal Fırın ve Yanmış Yağ Temizleyici", s:"750 ml", p:289.99, c:"#ff8c1a", img:"img/firin.jpg", d:"Fırın ve ocaktaki yanmış yağları çözer. Doğal formül."},
+  {id:"genel",   n:"Genel Temizlik (Çiçek Kokulu)", s:"750 ml", p:349.99, c:"#14916b", img:"img/genel.jpg", d:"Çok amaçlı yüzey temizleyici, çiçeksi ferah koku. Doğal formül."},
+  {id:"wc",      n:"Wc & Banyo Temizleyici", s:"750 ml", p:369.99, c:"#14916b", img:"img/wc.jpg", d:"Klozet ve banyoyu temizler. Doğal formül; klor, amonyak, fosfat, paraben içermez."},
+  {id:"mineralli", n:"Doğal Mineralli Krem Temizleyici", s:"700 ml", p:299.99, c:"#ff7a1a", img:"img/mineralli.jpg", d:"Ocak, çaydanlık, tencere gibi yüzeylerde kir ve yağı çözer, parlatır. Doğal formül."},
+  {id:"cam",     n:"Cam & Mobilya Temizleyici", s:"750 ml", p:352.99, c:"#2aa8e0", img:"img/cam.jpg", d:"Cam, ayna ve mobilya yüzeylerini temizler. Doğal formül; klor, fosfat, paraben, SLES içermez."},
+  {id:"yagkir",  n:"Yağ & Kir Temizleyici Sprey", s:"450 ml", p:352.99, c:"#e5483c", img:"img/yagkir.jpg", d:"Mutfaktaki inatçı yağ ve kirleri çözer, yüzeyi parlatır."},
+  {id:"pas750", n:"Pas & Kireç Temizleyici", s:"750 ml", p:334.99, c:"#12a58e", img:"img/pas750.jpg", d:"Lavabo, küvet, klozet ve fayanslardaki kireç ve pas lekelerine karşı."},
+  {id:"pas",     n:"Pas & Kireç Temizleyici Sprey", s:"Sprey", p:334.99, c:"#14916b", img:"img/pas.jpg", d:"Pas ve kireç lekelerini giderir, banyo ve armatürleri parlatır."},
+  {id:"hali",    n:"Halı Şampuanı", s:"750 ml", p:264.99, c:"#14916b", img:"img/hali.jpg", d:"Halı ve koltukları derinlemesine temizler. Doğal formül; klor, amonyak, fosfat, paraben içermez."},
+  {id:"matik",   n:"3 Etkili Sıvı Matik Deterjan", s:"700 ml", p:334.99, c:"#3a7bd5", img:"img/matik.jpg", d:"Renkli ve beyaz çamaşırlar için sıvı deterjan, dağ esintisi kokulu. Doğal formül."},
+  {id:"yumusatici", n:"Çamaşır Yumuşatıcı", s:"700 ml", p:334.99, c:"#3aa8c8", img:"img/yumusatici.jpg", d:"Çamaşırları yumuşatır, çiçek bahçesi kokusu bırakır. Doğal formül."},
+  {id:"kolajen", n:"Kolajen Sabunu", s:"80 g", p:237.99, c:"#f2a0a0", img:"img/kolajen.jpg", d:"Cildi yeniler ve besler."},
+  {id:"esek",   n:"Eşek Sütlü Sabun", s:"80 g", p:237.99, c:"#7fc8e0", img:"img/esek.jpg", d:"Cildi nemlendirir."},
+  {id:"yuzkopuk", n:"Yüz Temizleme Köpüğü", s:"150 ml", p:292.99, c:"#3fae49", img:"img/yuzkopuk.jpg", d:"Cildi derinlemesine temizler. 🌿 Bitkisel içerik: aloe vera ve yeşil çay özlü, niacinamide içerir."}
+];
+const DET = {"masaj": {"o": "Biberiye yağı, okaliptüs yağı ve kış yeşili yağı içeren, masaj keyfi yaşatan roll-on losyon.", "f": ["Biberiye yağı", "Okaliptüs yağı", "Kış yeşili yağı", "Pratik roll-on kullanım"]},"corek": {"o": "Çörek otu tohumlarından elde edilen saf yağ içeriğiyle günlük beslenmenizi destekleyen, soğuk sıkım yöntemiyle hazırlanan takviye edici gıda.", "f": ["60 adet yumuşak kapsül ile kolay tüketim", "Soğuk sıkım tekniğiyle üretilmiş doğal içerik", "Antioksidan etkili içerik", "İçindekiler: soğuk sıkım çörek otu yağı, dl-alfa tokoferil asetat, dl-alfa tokoferol, kapsül kabuğu (sığır jelatini, gliserin, deiyonize su)"], "k": "Önerilen kullanım: 11 yaş üzeri ve yetişkinler için günde 2-4 kapsül, bol su ile yutulur. Gün ışığından uzak, oda sıcaklığında ve kuru ortamda saklayın. Takviye edici gıdalar ilaç değildir; dengeli ve çeşitli beslenmenin yerini tutmaz."},"aspir": {"o": "Doymamış yağ asitleri (Omega 6 ve Omega 9) bakımından zengin, soğuk sıkım yöntemiyle elde edilen aspir yağı kapsülü; günlük ihtiyacınıza uygun takviye edici gıda.", "f": ["60 adet yumuşak kapsül ile kolay tüketim", "Doymamış yağ asitleri (Omega 6 ve Omega 9) içerir", "Soğuk sıkım tekniğiyle üretilmiş doğal içerik", "Antioksidan etkili içerik", "İçindekiler: soğuk sıkım aspir yağı, dl-alfa tokoferil asetat, dl-alfa tokoferol, kapsül kabuğu (sığır jelatini, gliserin, deiyonize su)"], "k": "Önerilen kullanım: 11 yaş üzeri ve yetişkinler için günde 2-4 kapsül, bol su ile yutulur. Gün ışığından uzak, oda sıcaklığında ve kuru ortamda saklayın. Takviye edici gıdalar ilaç değildir; dengeli ve çeşitli beslenmenin yerini tutmaz."},"cvit": {"o": "Günlük C vitamini ihtiyacınızı karşılamanıza yardımcı olan, bağışıklık sistemini ve enerji oluşumunu destekleyen bitkisel kapsül.", "f": ["30 adet bitkisel kapsül, 500 mg", "Enerji oluşumuna katkı sağlar", "Yorgunluk ve bitkinliği azaltmaya yardımcı olur", "Vegan ürün", "İçindekiler: askorbik asit (C vitamini), mikrokristalin selüloz, bitkisel kapsül, magnezyum stearat, silikon dioksit"], "k": "Önerilen kullanım: 11 yaş üzeri ve yetişkinler için günde 2-4 kapsül; tercihen yemekten sonra bol su ile yutulur. Gün ışığından uzak, oda sıcaklığında ve kuru ortamda saklayın. Takviye edici gıdalar ilaç değildir; dengeli ve çeşitli beslenmenin yerini tutmaz."},"b12": {"o": "Günlük B12 vitamini ihtiyacınızı karşılamanıza yardımcı olan, vücut fonksiyonlarınızı destekleyen bitkisel kapsül.", "f": ["30 adet bitkisel kapsül, 1000 mcg", "Bağışıklık sisteminin normal fonksiyonuna katkı sağlar", "Yorgunluk ve bitkinliği azaltmaya yardımcı olur", "Vegan ürün", "İçindekiler: maltodekstrin, bitkisel kapsül, magnezyum stearat, silikon dioksit, metilkobalamin (B12 vitamini)"], "k": "Önerilen kullanım: 11 yaş üzeri ve yetişkinler için günde 2-4 kapsül, bol su ile yutulur. Gün ışığından uzak, oda sıcaklığında ve kuru ortamda saklayın. Takviye edici gıdalar ilaç değildir; dengeli ve çeşitli beslenmenin yerini tutmaz."},"ruseym": {"o": "Omega 3, 6 ve 9 yağ asitleri ile A, B1 ve E vitaminlerini içeren, soğuk sıkım rüşeym yağı kapsülü; günlük desteğiniz için takviye edici gıda.", "f": ["60 adet yumuşak kapsül ile kolay tüketim", "Omega 3, 6 ve 9 yağ asitleri bakımından zengin", "Soğuk sıkım tekniğiyle üretilmiş doğal içerik", "Glüten içermez", "İçindekiler: soğuk sıkım rüşeym yağı, dl-alfa tokoferil asetat (antioksidan), dl-alfa tokoferol, sığır jelatini, gliserin, deiyonize su"], "k": "Önerilen kullanım: 11 yaş üzeri ve yetişkinler için günde 2-4 kapsül, bol su ile yutulur. Gün ışığından uzak, oda sıcaklığında ve kuru ortamda saklayın. Takviye edici gıdalar ilaç değildir; dengeli ve çeşitli beslenmenin yerini tutmaz."},"demir": {"o": "Demir içeren takviye edici gıda.", "f": ["Esbab markalı takviye edici gıda", "Yerli üretim"], "k": "Kullanım ve saklama koşulları için ürün ambalajındaki bilgilere bakın. Takviye edici gıdalar ilaç değildir."},"dus_cay": {"o": "Çay ağacı ekstraktı, gliserin ve D-Panthenol içeren bitkisel duş jeli.", "f": ["Çay ağacı ekstraktı", "Gliserin", "D-Panthenol", "Dermatolojik olarak test edilmiştir"]},"keratin_sampuan": {"o": "Keratin kompleksi ve vitamin destekli formülüyle yıpranmış saçlara yoğun bakım sunan şampuan.", "f": ["Bitki bazlı keratin ile güçlendirici bakım", "ProVitamin B5 ile nemlendirici ve onarıcı bakım", "Hidrolize buğday proteini, magnezyum, bakır, demir ve çinko içerir", "Cilt bariyerini güçlendirmeye, saç derisini nemlendirmeye ve saçlara parlaklık kazandırmaya yardımcı olur", "Yıpranmış saçlara yoğun besleyici formül", "%100 vegan ürün, hayvanlar üzerinde test edilmemiştir"], "k": "Islak saçınıza uygulayın ve saç derinize masaj yaparak köpürtün. Birkaç dakika bekleyip ılık suyla durulayın. İhtiyaç duyduğunuzda bir kez daha uygulayabilirsiniz."},"sarimsak": {"o": "Sarımsak özlü formülüyle saçları güçlendirmeye ve esneklik kazandırmaya yardımcı olan şampuan.", "f": ["Arjinin, ginseng ve biotin bileşenleri", "B3 vitamini, çinko ve kalsiyum", "Yıpranmış saç tellerini onarmaya yardımcı olur", "Alkol, paraben ve boya içermez", "Vegan ürün, hayvanlar üzerinde test edilmemiştir"], "k": "Şampuanı ıslak saçınıza uygulayın ve saç derinize nazikçe masaj yaparak köpürtün. Birkaç dakika bekledikten sonra ılık suyla iyice durulayın. İhtiyaç duyduğunuzda bir kez daha uygulayabilirsiniz."},"aynisefa_sampuan": {"o": "Aynısefa (calendula) ve kantaron ekstraktı içeren, saç ve saç derisi için nazik bakım sunan şampuan.", "f": ["Aynısefa ve kantaron özlü", "Saç ve saç derisi için nazik bakım", "Bitkisel özlerle zenginleştirilmiş formül"]},"kolajen_sampuan": {"o": "Hidrolize kolajen, hyaluronic acid ve B3 vitamini içeren; zayıf ve kuru saçlar için dolgunlaştırıcı bakım şampuanı.", "f": ["Kolajen ve hyaluronic acid ile dolgunlaştırıcı bakım", "B3 vitamini ile parlak ve canlı saçlar", "Kuru ve cansız saçlar için yoğun nemlendirme", "Parlaklığı ve gücü korumaya yardımcı olur"], "k": "Islak saçınıza uygulayın ve saç derinize masaj yaparak köpürtün. Birkaç dakika bekleyip ılık suyla durulayın. İhtiyaç duyduğunuzda bir kez daha uygulayabilirsiniz."},"bulasik_temizleyici": {"o": "Makinenin filtre, rezistans, su pervanesi, boru, tahliye pompası ve giderlerindeki yağ ve kireç kalıntılarını temizlemeye yardımcı, kokusuz ve arındırıcı formül.", "f": ["Kokusuz ve arındırıcı formül", "Yağ ve kireç kalıntılarını ortadan kaldırmaya yardımcı olur", "6X etki", "2 adet pratik, tek kullanımlık paket", "Ayda bir kez, boş makineye, 60° programda", "Vegan ürün, hayvanlar üzerinde test edilmemiştir"], "k": "Temizleyiciyi deterjan bölmesine boşaltın ve kalan ürünü makine içine serpin. Makine boş iken 60 derecede çalıştırın. En iyi sonuç için ayda bir kez kullanın."},"aynisefa_krem": {"o": "Aynısefa ve kantaron özleri, pre-postbiyotik kompleks ve E vitamini içeren cilt bakım kremi.", "f": ["Aynısefa ve kantaron özlü", "Pre-postbiyotik kompleks", "E vitamini"]},"sasy_sprey": {"o": "Çiçeksi ve meyve notalarından oluşan hafif parfümsü kokusuyla gün boyu tazelik sağlayan, ışıltılı yapıdaki vücut spreyi.", "f": ["Çiçek ve meyve esansı ile hoş bir koku bırakır", "Gün boyu nem ve ferahlık sağlar", "Işıltılı yapısıyla cilde zarif bir parlaklık kazandırır", "Dermatolojik olarak test edilmiştir", "Vegan ürün, hayvanlar üzerinde test edilmemiştir"], "k": "Duştan sonra veya gün içerisinde istediğiniz bölgelere uygulayın. Cilde püskürttükten sonra eşit dağılması için nazikçe yayın; ışıltının yansıması için birkaç dakika bekleyin."},"aydinlatici_krem": {"o": "Glycolic acid (AHA), D-Panthenol, gliserin, E ve A vitaminleri ve bitki özleriyle zenginleştirilmiş, cilt tonunu eşitlemeye yardımcı krem.", "f": ["Glycolic acid (AHA), D-Panthenol ve gliserin", "E ve A vitaminleri", "Cilt tonunu eşitlemeye yardımcı formül", "Alkol, paraben ve boya içermez", "Dermatolojik olarak test edilmiştir", "Vegan ürün, hayvanlar üzerinde test edilmemiştir"], "k": "Sabah ve akşam günde 2 kez yüz, boyun ve ellere uygulayın."},"atkestanesi_krem": {"o": "At kestanesi özü, biberiye yağı, gliserin ve E vitamini ile zenginleştirilmiş, masaj için uygun vücut kremi.", "f": ["At kestanesi özü, biberiye yağı, gliserin ve E vitamini", "Silikon, paraben, parafin, alkol ve renklendirici içermez", "Cildi ferahlatarak rahatlamanıza yardımcı olur", "Günlük kullanıma uygun", "Dermatolojik olarak test edilmiştir", "Vegan ürün, hayvanlar üzerinde test edilmemiştir"], "k": "Kullanmak istediğiniz bölgeye yeterli miktarda kremi sürün ve dairesel hareketlerle nazikçe masaj yaparak uygulayın. Günlük kullanım için uygundur."},"deo_grek": {"o": "Doğal içerikli erkek roll-on ile ter kokusuna karşı gün boyu etkili koruma sağlayan, hızlı kuruyan formül.", "f": ["24 saat etkili koruma", "Hızlı kuruma özelliği ile giysilerde leke bırakmaz", "Alkol, silikon, paraben ve alüminyum içermez", "Dermatolojik olarak test edilmiştir", "%100 vegan ürün"], "k": "Koltuk altınıza temiz ve kuru cildinize doğrudan uygulayın. Tahriş olmuş cilt bölgelerine uygulamaktan kaçının. Kullanmaya başladıktan sonra 12 ay içinde tüketilmesi tavsiye edilir."},"deo_ahfa": {"o": "Doğal içerikli kadın roll-on ile ter kokusuna karşı gün boyu etkili koruma sağlayan, hızlı kuruyan formül.", "f": ["24 saat etkili koruma", "Hızlı kuruma özelliği ile giysilerde leke bırakmaz", "Alkol, silikon, paraben ve alüminyum içermez", "Dermatolojik olarak test edilmiştir", "%100 vegan ürün"], "k": "Koltuk altınıza temiz ve kuru cildinize doğrudan uygulayın. Tahriş olmuş cilt bölgelerine uygulamaktan kaçının. Kullanmaya başladıktan sonra 12 ay içinde tüketilmesi tavsiye edilir."},"deo_sasyblack": {"o": "Doğal içerikli kadın roll-on ile ter kokusuna karşı gün boyu etkili koruma sağlayan, hızlı kuruyan formül.", "f": ["24 saat etkili koruma", "Hızlı kuruma özelliği ile giysilerde leke bırakmaz", "Terleme önleyici (anti-perspirant)", "Dermatolojik olarak test edilmiştir", "%100 vegan ürün"], "k": "Koltuk altınıza temiz ve kuru cildinize doğrudan uygulayın. Tahriş olmuş cilt bölgelerine uygulamaktan kaçının. Kullanmaya başladıktan sonra 12 ay içinde tüketilmesi tavsiye edilir."},"deo_sasypink": {"o": "Doğal içerikli kadın roll-on ile ter kokusuna karşı gün boyu etkili koruma sağlayan, hızlı kuruyan formül.", "f": ["24 saat etkili koruma", "Hızlı kuruma özelliği ile giysilerde leke bırakmaz", "Terleme önleyici (anti-perspirant)", "Dermatolojik olarak test edilmiştir", "%100 vegan ürün"], "k": "Koltuk altınıza temiz ve kuru cildinize doğrudan uygulayın. Tahriş olmuş cilt bölgelerine uygulamaktan kaçının. Kullanmaya başladıktan sonra 12 ay içinde tüketilmesi tavsiye edilir."},"oksijenli": {"o":"Aktif oksijen teknolojisiyle evin pek çok yüzeyinde hijyen sağlamaya yardımcı olan klorsuz oksijenli çamaşır suyu.","f":["Klorsuz formül","Hidrojen peroksit bazlı: doğada kolayca çözünür","Kir ve kireç birikintilerini temizlemeye yardımcı olur","Klor, amonyak, fosfat, paraben ve alkol içermez","Yüzeylerde durulamaya gerek kalmadan pratik temizlik","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Eviye, tezgâh, ocak gibi mutfak yüzeylerinde doğrudan uygulayıp silin. Lavabo, klozet ve küvet gibi banyo yüzeylerinde aynı şekilde kullanın. Çamaşır ve bulaşıkta da kullanılabilir."},"vitc_serum": {"o":"Vitamin C, Vitamin B3 ve hyaluronik asit içeren, cildin daha aydınlık ve eşit tonlu görünmesine yardımcı olan prebiyotik etkili serum.","f":["Prebiyotik etkisiyle cilt mikrobiyatasını destekler","Cildi aydınlatmaya ve eşit ton sağlamaya yardımcı olur","Kırışıklık ve leke oluşumunu önlemeye yardımcı olur","Gece ve gündüz kullanıma uygundur","Dermatolojik olarak test edilmiştir","Vegan ürün, hayvanlar üzerinde test edilmemiştir"]},
+"kolajen_serum": {"o":"Hidrolize kolajen, hyaluronik asit ve niasinamid (B3) içeren 3 etkili bileşenli yaşlanma karşıtı serum.","f":["Cilde esneklik ve dolgun görünüm kazandırmaya yardımcı olur","Cildi derinlemesine nemlendirir","Düzenli kullanımda daha canlı ve genç bir cilt görünümü","Dermatolojik olarak test edilmiştir"],"k":"Temiz cilde sabah ve akşam günde 2 kez uygulayın. Ürünü cildinize nazikçe masaj yaparak iyice yedirin."},
+"hyaluronic_krem": {"o":"Hyaluronik asit, A ve E vitaminleri ile günlük bakım için geliştirilmiş, güneş koruyucu etkili yaşlanma karşıtı gündüz kremi. 35 yaş ve üstü için önerilir.","f":["UVA ve UVB ışınlarına karşı güneş koruyucu etki","Hyaluronik asit ve A vitamini ile derinlemesine nemlendirme","Tüm cilt tipleri için uygundur","Dermatolojik olarak test edilmiştir","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Sabahları temiz ve kuru cilde uygulayın. Hyaluronic serisinin gece kremi ve göz çevresi kremi ile birlikte kullanılabilir."},
+"parlatici": {"o":"Bulaşıklarda su lekelerini ve çizilme riskini en aza indirmeye yardımcı olan, parlaklık veren bulaşık makinesi parlatıcısı.","f":["Su lekeleri ve çizilmeye karşı koruma sağlamaya yardımcı olur","Tüm bulaşık makineleriyle uyumludur","Paraben, SLES, klor, fosfat ve amonyak içermez","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Parlatıcıyı makinedeki parlatıcı haznesine yavaşça doldurun, dolunca kapağı kapatın. Yoğunluk ayarını şebeke suyunuzun sertliğine göre 1-5 arası kademede ayarlayın (orta sertlikte 3). Uyarı ışığını kontrol edip gerektiğinde hazneyi tekrar doldurun. Makine tuz bölümünün dolu olmasına dikkat edin."},
+"oto_sampuan": {"o":"Aracınızı yıkarken kısa sürede köpüren, parlak ve pürüzsüz yüzey bırakan doğal oto şampuanı.","f":["Güçlü formülü ile kısa sürede köpürür","Parlak ve pürüzsüz yüzey sağlar","Klor, boya, paraben, fosfat ve amonyak içermez"]},"el_tirnak_balmi": {"o":"Eller ve tırnaklar için limon yağlı nemlendirici balm; küçük boyuyla çantada taşımaya uygundur.","f":["Limon yağlı","Nemlendirici formül","15 ml, pratik boy"],"k":"Temiz ve kuru ellere, tırnak çevresine az miktarda sürüp masaj yaparak yedirin."},"gunes_losyon": {"o":"Güneşin UVA ve UVB ışınlarına karşı yüksek koruma sağlayan, gliserin ve Provitamin B5 içeren güneş losyonu.","f":["SPF 30+ ile yüksek UVA/UVB koruma","Gliserin ve Provitamin B5 içeriği ile cildi nemlendirir","Yağ içermez, kolay sürülür, yapışkanlık bırakmaz","Tüm cilt tiplerine uygundur","Dermatolojik olarak test edilmiştir","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Güneşe çıkmadan 20 dakika önce, temiz cilde ince bir tabaka halinde uygulayın. Açık havada kalma sürenize göre 45 dakikada bir tekrarlayın. 11:00 - 15:00 saatleri arasında güneşe doğrudan maruz kalmaktan kaçının. Yüz, el, boyun ve dekolte bölgesi için kullanılabilir. Göz ve ağız ile temas etmemesine özen gösterin."},"gunes_krem": {"o":"UVA ve UVB ışınlarına karşı yüksek koruma sağlayan, yaşlanma karşıtı özellikleriyle cildi destekleyen güneş kremi.","f":["SPF 50+ çok yüksek UVA/UVB koruma","Yağsız formül, hızlı emilir","Pürüzsüz ve mat görünüm","Yaşlanmaya karşı yardımcı etki","Paraben, boya ve alkol içermez","Dermatolojik olarak test edilmiştir","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Güneşe çıkmadan 20 dakika önce, temiz cilde ince bir tabaka halinde uygulayın. Açık havada kalma sürenize göre 45 dakikada bir tekrarlayın. 11:00 - 15:00 saatleri arasında güneşe doğrudan maruz kalmaktan kaçının. Yüz, el, boyun ve dekolte bölgesi için kullanılabilir. Göz ve ağız ile temas etmemesine özen gösterin."},
+"gunes_cocuk": {"o":"Çocukların hassas cildini UVA ve UVB ışınlarına karşı koruyan, E vitamini içeren güneş losyonu. Kolay sürülür, yapışkanlık ve beyaz kalıntı bırakmaz.","f":["SPF 50+ çok yüksek UVA/UVB koruma","Yoğun E vitamini içeriği ile cildi besler ve nemlendirir","Ürün sayfasına göre hassas cilt tipleri, bebekler ve çocuklar için uygundur","Dermatolojik olarak test edilmiştir","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Güneşe çıkmadan 20 dakika önce, temiz cilde ince bir tabaka halinde uygulayın. Açık havada kalma sürenize göre 45 dakikada bir tekrarlayın. 11:00 - 15:00 saatleri arasında güneşe doğrudan maruz kalmaktan kaçının. Yüz, el, boyun ve dekolte bölgesi için kullanılabilir. Göz ve ağız ile temas etmemesine özen gösterin."},"bbcream": {"o":"Cilt tonunu eşitleyerek doğal bir ışıltı veren, SPF 20+ koruma sunan BB krem (Medium ton).","f":["SPF 20+ ile UVA/UVB koruması sağlar","Cilt tonunu eşitler, uzun süre nemlendirir","Pürüzsüz, doğal bir görünüm ve ışıltı verir","Tüm cilt tiplerine uygundur","Dermatolojik olarak test edilmiştir","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Temizlenmiş cildinize el, fırça veya sünger yardımı ile uygulayın. Dairesel hareketlerle cildinizle bütünleşmesini sağlayın. Günlük makyaj rutininizin bir parçası olarak kullanabilirsiniz."},
+"aha_bha": {"o":"AHA %10 + BHA %2 içeriğiyle cildi ölü hücrelerden arındırmaya yardımcı olan peeling serum. Cildi pürüzsüzleştirmeye ve renk tonunu eşitlemeye yardımcı olur.","f":["Glikolik asit, salisilik asit ve hyaluronik asit içerir","Ölü hücreleri arındırarak derinlemesine temizliğe yardımcı olur","Akne oluşumunu engellemeye yardımcı olur","Prebiyotik etkili formül: cilt mikrobiyatasının sağlıklı kalmasını destekler","Dermatolojik olarak test edilmiştir","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Göz çevresi hariç temiz ve kuru cilde nazikçe uygulayın. Uygulama sonrası 10 dakika bekleyin, ardından cildinizi durulayın. Haftada 2 kez, uygulamalar arasında en az 3 gün olacak şekilde kullanın.","w":"Peeling ürünüdür; göz çevresine uygulamayın. Hassas ciltlerde kullanmadan önce küçük bir bölgede deneyin."},"sivisabun_sweet": {"o":"Çiçek kokulu, ellerinizi nazikçe temizleyen ve hoş bir koku bırakan konsantre sıvı sabun.","f":["Kalıcı çiçek kokusu","Cilt dostu, 5.5 pH değeri","Gliserin içeriği ile nemlendirici etki","Cildin doğal nem dengesini korumaya yardımcı olur","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"İhtiyacınız kadar ürünü pompalı sıvı sabunluğa doldurun. Köpük aparatı kullanıyorsanız ürünü 1/4 oranında su ile sulandırarak kullanın. Konsantre formu sayesinde 750 ml üründen dört katı miktarda sıvı sabun elde edebilirsiniz. Ürünü serin ve güneş ışığından uzak bir yerde muhafaza edin."},
+"sivisabun_citrus": {"o":"Turunç kokulu, canlandırıcı etkili konsantre sıvı el sabunu.","f":["Turunç kokusu","Canlandırıcı etki","Cildin nem dengesini korumaya yardımcı olur","Vegan ürün"],"k":"İhtiyacınız kadar ürünü pompalı sıvı sabunluğa doldurun. Köpük aparatı kullanıyorsanız ürünü 1/4 oranında su ile sulandırarak kullanın. Konsantre formu sayesinde 750 ml üründen dört katı miktarda sıvı sabun elde edebilirsiniz. Ürünü serin ve güneş ışığından uzak bir yerde muhafaza edin."},
+"sivisabun_deepblue": {"o":"Okyanus ferahlığında, canlandırıcı etkili konsantre sıvı el sabunu.","f":["Okyanus ferahlığı kokusu","Canlandırıcı etki","Cildin nem dengesini korumaya yardımcı olur","Vegan ürün"],"k":"İhtiyacınız kadar ürünü pompalı sıvı sabunluğa doldurun. Köpük aparatı kullanıyorsanız ürünü 1/4 oranında su ile sulandırarak kullanın. Konsantre formu sayesinde 750 ml üründen dört katı miktarda sıvı sabun elde edebilirsiniz. Ürünü serin ve güneş ışığından uzak bir yerde muhafaza edin."},"elkrem_gliserin": {"o":"Gliserin ve E vitamini içeren, günlük kullanıma uygun el bakım kremi.","f":["Tüm cilt tiplerine uygundur","Yapışkanlık ve yağlılık hissi bırakmaz","Dermatolojik olarak test edilmiştir","Tüp ambalaj ile pratik kullanım","Vegan ürün"],"k":"Ellerinizi temizleyip kurulayın. Kremi elinize sürdükten sonra parmak araları ve el üstüne nazikçe masaj yaparak yedirin. Gün içinde ihtiyaç duyduğunuzda uygulayabilirsiniz. Doğrudan güneş ışığına maruz bırakmamaya özen gösterin."},
+"elkrem_zeytin": {"o":"Doğal zeytinyağı içeriğiyle ellerinizi yumuşak ve nemli tutmaya yardımcı olan el bakım kremi.","f":["Doğal zeytinyağı ile uzun süreli nemlendirme","Çabuk emilen, yapışkanlık bırakmayan hafif formül","Tüm cilt tiplerine uygundur","Dermatolojik olarak test edilmiştir","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Ellerinizi temizleyip kurulayın. Kremi elinize sürdükten sonra parmak araları ve el üstüne nazikçe masaj yaparak yedirin. Gün içinde ihtiyaç duyduğunuzda uygulayabilirsiniz. Doğrudan güneş ışığına maruz bırakmamaya özen gösterin."},
+"dismacunu_cocuk": {"o":"Xylitol bileşeni ve nar aromasıyla çocukların diş bakımını eğlenceli hale getiren, florürsüz diş macunu. Ürün sayfasına göre diş çürüklerine karşı koruma sağlamaya yardımcı olur.","f":["Florür içermez","Xylitol bileşeni","Alkol, paraben, SLES, fosfat ve silikon içermez","Nar aromalı","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Çocuğunuzun dişlerini günde en az iki kez, en az iki dakika fırçalamasını sağlayın. Diş fırçasının 3 ayda bir değiştirilmesi tavsiye edilir."},"p3x": {"o":"3X ultra konsantre ikili: beyaz çamaşırlar için çamaşır beyazlatıcı ve lekeler için leke çıkarıcı sprey.","f":["BioBellinda 3X Ultra Konsantre Çamaşır Beyazlatıcı 750 g","BioBellinda 3X Ultra Konsantre Leke Çıkarıcı Sprey 450 ml","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Her ürünün kullanımı için ürünlerin kendi sayfalarına bakın."},"sp3": {"o":"Üç sprey bir arada: leke çıkarıcı, yağ & kir temizleyici ve duşakabin & armatür temizleyici.","f":["BioBellinda 3X Ultra Konsantre Leke Çıkarıcı Sprey 450 ml","BioBellinda Yağ & Kir Temizleyici Sprey 450 ml","BioBellinda Duşakabin & Armatür Temizleyici Sprey 450 ml","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Her ürünün kullanımı için ürünlerin kendi sayfalarına bakın."},"sp2": {"o":"İki sprey bir arada: yağ & kir temizleyici ve pas & kireç temizleyici.","f":["BioBellinda Yağ & Kir Temizleyici Sprey 450 ml","BioBellinda Pas & Kireç Temizleyici Sprey","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Her ürünün kullanımı için ürünlerin kendi sayfalarına bakın."},"probio": {"o":"Probiyotikli formülüyle yüzeyleri temizlerken faydalı probiyotikleri yüzeyde bırakmayı hedefleyen, çevre dostu temizleyici. Evde daha çok vakit geçirilen kış aylarında hijyen rutininize eklenebilir.","f":["Yeni ürün: faydalı bakterilerden (probiyotik) yararlanılarak geliştirilmiştir","Her 1 ml'de 100.000 faydalı probiyotik bakteri","Tüm yüzeylerde etkili ve kalıcı hijyen","Nötr pH değeri; hassas ciltler için güvenli","Evcil hayvanların yattığı yerler (halı, koltuk, minder gibi yüzeyler) dahil, düzenli hijyen temizliğinde kullanılabilir","Paraben, SLES, klor, fosfat, amonyak, boya ve alkol içermez","Biyolojik olarak parçalanabilir, çevre dostu formül","Vegan sertifikalı, hayvanlar üzerinde test edilmemiştir"],"k":"Temizlik suyuna ekstra hijyen için 1 kapak ekleyin. Halı, perde, koltuk ve diğer yüzeylerde sulandırılmadan sprey şişesine koyup uygulayın, 10 saniye bekleyin. Klorlu veya agresif temizlik ürünleriyle aynı anda kullanmayın. Probiyotik dengeyi sağlamak için düzenli olarak sulandırılmamış ürünle yüzeylere püskürtün."},"ik_leke": {"o":"Aynı üründen iki adet; yanında hediye 20 g Kolajen sabun.","f":["2 adet BioBellinda 3X Ultra Konsantre Leke Çıkarıcı Sprey","Hediye: 1 adet 20 g Kolajen Sabun","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Ürünün kullanımı için ürünün kendi sayfasına bakın."},"ik_camasir": {"o":"Aynı üründen iki adet; yanında hediye 20 g Kolajen sabun.","f":["2 adet BioBellinda 3X Ultra Konsantre Çamaşır Beyazlatıcı","Hediye: Hediye: 1 adet 20 g Kolajen Sabun","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Ürünün kullanımı için ürünün kendi sayfasına bakın."},"ik_wc": {"o":"Aynı üründen iki adet; yanında hediye 20 g Kolajen sabun.","f":["2 adet BioBellinda Wc & Banyo Temizleyici","Hediye: 1 adet 20 g Kolajen Sabun","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Ürünün kullanımı için ürünün kendi sayfasına bakın."},"ik_genel": {"o":"Aynı üründen iki adet; yanında hediye 20 g Kolajen sabun.","f":["2 adet BioBellinda Genel Temizlik (Çiçek Kokulu)","Hediye: Hediye: 1 adet 20 g Kolajen Sabun","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Ürünün kullanımı için ürünün kendi sayfasına bakın."},"ik_firin": {"o":"Aynı üründen iki adet; yanında hediye 20 g Kolajen sabun.","f":["2 adet BioBellinda Doğal Fırın ve Yanmış Yağ Temizleyici","Hediye: 1 adet 20 g Kolajen Sabun","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Ürünün kullanımı için ürünün kendi sayfasına bakın."},"ik_mineralli": {"o":"Aynı üründen iki adet; yanında hediye 20 g Kolajen sabun.","f":["2 adet BioBellinda Doğal Mineralli Krem Temizleyici","Hediye: Hediye: 1 adet 20 g Kolajen Sabun","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Ürünün kullanımı için ürünün kendi sayfasına bakın."},"paket3": {"o":"Mutfak, banyo ve çamaşır için üç ürün bir arada: yanmış yağ temizleyici, pas & kireç temizleyici ve 3X çamaşır beyazlatıcı.","f":["BioBellinda Doğal Fırın ve Yanmış Yağ Temizleyici 750 ml","BioBellinda Pas & Kireç Temizleyici 750 ml","BioBellinda 3X Ultra Konsantre Çamaşır Beyazlatıcı 750 g","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Her ürünün kullanımı için ürünlerin kendi sayfalarına bakın."},"paket2": {"o":"Mutfak ve banyo için ikili paket: yanmış yağ temizleyici ve pas & kireç temizleyici.","f":["BioBellinda Doğal Fırın ve Yanmış Yağ Temizleyici 750 ml","BioBellinda Pas & Kireç Temizleyici 750 ml","Ürünleri tek tek almaya göre avantajlı paket fiyatı"],"k":"Her ürünün kullanımı için ürünlerin kendi sayfalarına bakın."},"pas750": {"o":"Lavabo, küvet, klozet, fayans ve evyede biriken kireç ve pas lekelerini gidermeye yardımcı olan çok amaçlı temizleyici.","f":["Klor, paraben, alkol, boya, SLES, parfüm, amonyak ve fosfat içermez","Yıpratmadan temizlik, kalıcı parlaklık","Organik ve biyolojik olarak parçalanabilir","Vegan sertifikalı, Ecolabel sertifikalı"],"k":"1 litre suya 1 çay bardağı ürün ekleyerek kullanın."},"berdokulme": {"o":"Saç dökülmesini azaltmaya ve saç tellerini güçlendirmeye yardımcı olan bitki özlü şampuan.","f":["Doğal yağ içerir: biberiye, ada çayı ve lavanta yağları","Yıpranmış saç tellerini onarmaya yardımcı olur","Hoş koku ve renk yalnızca doğal yağlardan kaynaklanır","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Islak saça uygulayıp saç derisine masaj yaparak köpürtün, birkaç dakika bekletin ve ılık suyla durulayın. Gerekirse tekrarlayın."},"berkepek": {"o":"Kepek oluşumunu engellemeye yardımcı olan, bitki özlü şampuan.","f":["Doğal yağ içerir: biberiye, lavanta, paçuli ve sardunya yağları","Hoş koku ve renk yalnızca doğal yağlardan kaynaklanır","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Islak saça uygulayıp saç derisine masaj yaparak köpürtün, birkaç dakika bekletin ve ılık suyla durulayın. Gerekirse tekrarlayın."},"gentleman": {"o":"Şampuan, saç kremi ve duş jelini tek üründe birleştiren 3'ü 1 arada erkek bakım ürünü; spor veya seyahat çantasında pratiktir.","f":["Mentol ferahlığı","Uzun süre kalıcı maskülen koku","3'ü 1 arada: şampuan, saç kremi, duş jeli","Vegan ürün, hayvanlar üzerinde test edilmemiştir"],"k":"Avucunuza alıp saçınıza masaj yaparak köpürtün ve durulayın. Banyo lifiyle köpürterek cildinize uygulayıp durulayın. Gerekirse işlemi tekrarlayın."},"leke2": {"o":"İki adet 100 ml 3X Ultra Konsantre Leke Çıkarıcı Sprey; halı, koltuk ve kumaş lekelerinde kullanılır, ferah çam kokuludur.","f":["Paraben, klor, fosfat ve amonyak içermez","Zorlu ve inatçı lekelere karşı güçlü formül","Küçük boy: yanınızda taşımaya uygun"],"k":"Lekenin üzerine püskürtüp bekletin, bez veya fırçayla silin. Kullanmadan önce küçük bir bölgede deneyin."},"camasir": {"o": "Grileşen ve sararan beyaz çamaşırları ilk günkü beyazlığına döndürmeye yardımcı olur.", "f": ["Özel formül, çamaşırlara zarar vermeden temizler", "Paraben ve SLES içermez", "Vegan sertifikalı, Ecolabel sertifikalı"], "k": "Islatacak kadar kaynar suya 1 kapak ürün ekleyin, 10 dakika bekletin (daha uzun bekletmeyin), sonra elde veya makinede yıkayın. Ürünü çamaşıra doğrudan dökmeyin."}, "leke": {"o": "Kıyafet, halı ve koltuk lekelerinde; ayrıca kireçli mutfak gereçleri ve armatürlerde kullanılan sprey.", "f": ["Karbonat, sirke ve limon içeriğiyle güçlü temizlik", "Kireç tabakasını çözer"], "k": "Lekenin üzerine püskürtüp birkaç dakika bekletin, bez veya fırçayla ovun. Zor lekelerde tekrarlayın. Kullanmadan önce küçük bir bölgede deneyin."}, "dusakabin": {"o": "Duşakabin ve armatürlerdeki kireç, sabun ve şampuan kalıntılarını çözer.", "f": ["Kirlenme geciktirici formül: yüzeyde film tabakası oluşturarak kireç izini önler", "Konsantre yapıdadır, kirliliğe göre sulandırılabilir"], "k": "Yüzeye püskürtüp mikrofiber bezle silin; ekstra durulama veya kurulama gerekmeden parlak sonuç verir."}, "firin": {"o": "Fırın ve ızgaralarda biriken yanmış yağ kalıntılarını kısa sürede çözer.", "f": ["Jel formu sayesinde kolay uygulanır, uzun ovmak gerekmez", "Yaklaşık yarım saatte yağı çözer", "Fırın iç yüzeyleri ve paslanmaz çelikte kullanılabilir", "Doğal formül; klor, boya, paraben, fosfat, amonyak içermez"], "k": "Eldiven giyin, şişeyi çalkalayın, yüzeye döküp yaklaşık yarım saat bekleyin, sıcak suyla ıslatılmış bezle silin.", "w": "Alüminyum, krom ve boyalı yüzeylerde kullanmayın."}, "genel": {"o": "Mobilya, duvar, zemin ve banyo gibi pek çok yüzeyde kullanılan çok amaçlı temizleyici; çiçeksi ferah koku bırakır.", "f": ["Bitki özlü formül", "Klor, paraben, amonyak ve fosfat içermez", "Renk ağartmaz, hassas yüzeyleri çizmez", "Konsantre: sprey ile ya da suyla karıştırarak kullanılabilir"], "k": "4 litre suya yarım kapağı geçmeyecek kadar ürün ekleyip 10 dakika sonra temizliğe başlayabilir veya püskürtme aparatıyla kullanabilirsiniz."}, "wc": {"o": "Klozet, küvet, lavabo ve fayanslarda kir, sabun ve kireç artıklarını çözer; ferahlık verir.", "f": ["Kötü kokuları giderir", "Klor, amonyak, fosfat ve paraben içermez", "Biyolojik olarak çözünür, hayvanlar üzerinde test edilmemiştir"], "k": "Yüzeye sürüp 5 dakika bekleyin, bol suyla durulayın. Zemin fayansları için 3 litre suya yarım çay bardağı ekleyin."}, "mineralli": {"o": "Mutfak ve banyoda ovmayı gerektiren yüzeylerde yanmış yağ, pas ve inatçı kirleri çıkarıp parlatır.", "f": ["Mermer ve fayans yüzeylerde kullanılabilir", "Lavabo ve mutfak eşyalarını çizmeden parlatır", "Klor, SLES, amonyak, fosfat ve paraben içermez", "Kolay durulanır"], "k": "Temiz bir beze veya süngere dökün, kirli yüzeyi ovun, sonra ıslak bezle silin veya yıkayın.", "w": "Beyaz eşya ve ankastre yüzeylerde kullanmayın."}, "cam": {"o": "Cam ve mobilya yüzeylerini kir ve tozdan arındırır; camda iz bırakmaz, ahşabı çizmez.", "f": ["Tozlanmayı azaltır", "Paraben, amonyak, fosfat, klor ve SLES içermez", "Konsantre yapıdadır, ekonomiktir"], "k": "Püskürtme aparatıyla yüzeye uygulayıp silin."}, "yagkir": {"o": "Mutfakta ocak, aspiratör ve fırın gibi yağlanan yüzeylerdeki inatçı yağ ve kirleri çözer; kıyafetlerdeki yağ lekelerinde de kullanılabilir.", "f": ["Kolay durulanır", "Pratik püskürtme aparatı"], "k": "Yüzeye veya lekeye püskürtüp silin ya da durulayın.", "w": "Alüminyum malzemelerle temas ettirmeyin."}, "pas": {"o": "Lavabo, klozet, küvet, fayans ve evyedeki kireç ve pas lekelerini giderir; çaydanlıklarda da kullanılabilir.", "f": ["Fosfat ve amonyak içermez", "Biyolojik olarak parçalanabilir formül", "Temas ettiği yüzeyi yıpratmaz"], "k": "Lekeli yere uygulayın, bez veya fırçayla ovalayıp durulayın."}, "hali": {"o": "Halıdaki lekeleri çıkarır, derinlemesine temizler; döşeme, koltuk ve kanepede de kullanılabilir.", "f": ["Halı renklerini soldurmaz, renk ağartıcı içermez", "Paraben, klor, amonyak ve fosfat içermez"], "k": "Kirlilik seviyesine göre 5 litre suya 1,5 veya 2 kapak ekleyerek kullanın."}, "matik": {"o": "Beyaz ve renkli çamaşırlar için sıvı deterjan; dağ esintisi kokulu.", "f": ["Kalıntı bırakmayan formül", "Kumaş dokusunu korur, parlaklık verir", "Suda kolay çözünür"], "k": "Hafif kirli çamaşırlar için deterjan gözüne 1 kapak (30 g), ağır kirli için 2 kapak ekleyin. Zor lekelerde yıkamadan önce lekeye doğrudan sürüp hafifçe ovun."}, "yumusatici": {"o": "Çamaşırları yumuşatır, uzun süre kalıcı çiçek bahçesi kokusu bırakır.", "f": ["Doğal kaynaklardan elde edilen, bitkisel bazlı formül", "Mikro kapsül teknolojisiyle kalıcı koku", "Kumaş dokusunu yıpratmaz"], "k": "Makinenin yumuşatıcı gözüne 1,5 kapak ekleyin."}, "kolajen": {"o": "Cildi kurutmadan nemlendiren günlük sabun; tüm cilt tiplerine uygundur.", "f": ["Yaşlanma belirtilerinin oluşumunu azaltmaya yardımcı olur", "Gözenekleri sıkılaştırmaya yardım eder", "Yüz ve vücutta kullanılabilir"], "k": "Ilık suyla nemlendirdiğiniz cilde hafif dairesel hareketlerle uygulayıp durulayın."}, "esek": {"o": "Cildi nemlendirip yumuşatan, yenileyen sabun.", "f": ["Eşek sütünün zengin bileşimi cilt kuruluğunu gidermeye destek olur", "Saç yıkamada kullanıldığında saçı besler, parlaklık verir", "Yüz ve vücutta kullanılabilir"], "k": "Ilık suyla nemlendirdiğiniz cilde hafif dairesel hareketlerle uygulayıp durulayın."}, "yuzkopuk": {"o": "Makyaj, kir ve fazla yağı temizleyen, cildi kurutmayan yüz temizleme köpüğü.", "f": ["🌿 Bitkisel içerik: aloe vera ve yeşil çay özü", "Niacinamide: gözenekleri ve cildi yatıştırmaya yardımcı olur", "3X detox etkili formül, her cilt tipi için uygun", "Temizleme fırçalı başlık"], "k": "Sabah ve akşam günde iki kez pompaya basıp köpüğü fırça ile yüz ve dekolteye dairesel hareketlerle uygulayın, yaklaşık 1 dakika sonra bol suyla durulayın."}};
+const CATS=[{k:"paket",t:"Paketler",i:"🎁",ids:["p3x","sp3","sp2","paket3","paket2","ik_leke","ik_camasir","ik_wc","ik_genel","ik_firin","ik_mineralli"]},
+ {k:"sac",t:"Saç & Duş",i:"🚿",ids:["berdokulme","berkepek","gentleman","keratin_sampuan","sarimsak","aynisefa_sampuan","kolajen_sampuan"]},
+ 
+ {k:"camasir",t:"Çamaşır",i:"👕",ids:["camasir","matik","yumusatici"]},
+ {k:"banyo",t:"Banyo",i:"🚿",ids:["wc","dusakabin","pas750","pas"]},
+ {k:"mutfak",t:"Mutfak",i:"🍳",ids:["firin","yagkir","mineralli","parlatici","bulasik_temizleyici"]},
+ {k:"genel",t:"Genel Temizlik",i:"🏠",ids:["genel","leke","leke2","cam","hali","probio","oto_sampuan","oksijenli"]},
+ {k:"bakim",t:"Kişisel Bakım",i:"🧴",ids:["kolajen","esek","yuzkopuk","elkrem_gliserin","elkrem_zeytin","dismacunu_cocuk","sivisabun_sweet","sivisabun_citrus","sivisabun_deepblue","bbcream","aha_bha","gunes_krem","gunes_cocuk","gunes_losyon","el_tirnak_balmi","vitc_serum","kolajen_serum","hyaluronic_krem","aydinlatici_krem","atkestanesi_krem","aynisefa_krem","sasy_sprey","dus_cay","masaj"]},
+ {k:"deo",t:"Deodorant",i:"🧴",ids:["deo_grek","deo_ahfa","deo_sasyblack","deo_sasypink"]},
+ {k:"takviye",t:"Takviye Edici Gıda",i:"💊",ids:["corek","aspir","cvit","b12","ruseym","demir"]}
+];
+let curCat="all", qry="";
+const LAUNCH=["probio","aha_bha"];
+const RANK={leke:1,camasir:2,wc:3,genel:4,firin:5,mineralli:6,yumusatici:7,matik:9,yagkir:10};
+const TOP=Object.keys(RANK).sort((a,b)=>RANK[a]-RANK[b]);
+// Müşteri yorumları: {urunId:[{ad:"A. Y.",yorum:"..."}]} — gerçek yorumlar geldikçe buraya eklenir
+const COMMENTS={};
+let FAV=[];
+try{FAV=JSON.parse(localStorage.getItem("fav")||"[]")||[]}catch(e){FAV=[]}
+const saveFav=()=>{try{localStorage.setItem("fav",JSON.stringify(FAV))}catch(e){}};
+const isFav=id=>FAV.includes(id);
+function toggleFav(id){FAV=isFav(id)?FAV.filter(x=>x!==id):[...FAV,id];saveFav();render();if($("#pdlg").open&&curP===id)openInfo(id);}
+const norm=t=>String(t).toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]+/g," ");
+const hay=(x,c)=>norm([x.n,x.s,x.d||"",c.t,(DET[x.id]||{}).o||"",((DET[x.id]||{}).f||[]).join(" ")].join(" "));
+const FREE=2000;
+const cart = {};
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("tr-TR",{style:"currency",currency:"TRY",minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bottle = c => `<svg viewBox="0 0 56 86" aria-hidden="true"><rect x="19" y="2" width="18" height="10" rx="3" fill="${c}"/><path d="M14 16h28a6 6 0 0 1 6 6v54a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V22a6 6 0 0 1 6-6z" fill="#fff" stroke="${c}" stroke-width="2.5"/><rect x="14" y="34" width="28" height="30" rx="5" fill="${c}" opacity=".2"/><circle cx="28" cy="49" r="7" fill="${c}" opacity=".55"/></svg>`;
+
+function itemHTML(x){
+    const q=cart[x.id]||0;
+    const pic = x.img ? `<img src="${x.img}" alt="${esc(x.n)}" loading="lazy">` : bottle(x.c);
+    const ctrl = q ? `<div class="step"><button data-d="-1" data-id="${x.id}" aria-label="Azalt">−</button><b>${q}</b><button data-d="1" data-id="${x.id}" aria-label="Artır">+</button></div>` : `<button class="add" data-d="1" data-id="${x.id}">Sepete ekle</button>`;
+    return `<div class="item${q?" has":""}${LAUNCH.includes(x.id)?" launch":""}"><button class="heart${isFav(x.id)?" on":""}" data-fav="${x.id}" aria-label="Beğen">${isFav(x.id)?"♥":"♡"}</button><div class="pic" data-info="${x.id}">${pic}</div><div class="t">${LAUNCH.includes(x.id)?`<span class="badge lb">Yeni · Lansmana özel fiyat</span>`:(RANK[x.id]?`<span class="badge">#${RANK[x.id]} Çok satan</span>`:"")}<div class="n" data-info="${x.id}">BioBellinda ${esc(x.n)} <span class="more" data-info="${x.id}">Detay ›</span></div><div class="s">${esc(x.s)}</div><div class="d">${esc(x.d||"")}</div><div class="row"><div class="price">${fmt(x.p)}${LAUNCH.includes(x.id)?`<small class="lp">Lansmana özel fiyat</small>`:""}</div>${ctrl}</div></div></div>`;
+}
+function render(){
+  const words=norm(qry).split(" ").filter(Boolean);
+  const VIRT={top:{k:"top",t:"Çok Satanlar",i:"⭐",ids:TOP},fav:{k:"fav",t:"Favorilerim",i:"❤️",ids:FAV}};
+  const FEAT=["leke","camasir","wc","firin"];
+  let cats;
+  if(words.length) cats=CATS;
+  else if(VIRT[curCat]) cats=[VIRT[curCat]];
+  else if(curCat==="all") cats=[{k:"launch",t:"Lansman Ürünleri · Lansmana Özel Fiyatlar",i:"",ids:LAUNCH},{k:"feat",t:"En Çok Satanlar",i:"⭐",ids:FEAT}].concat(CATS.map(c=>({...c,ids:c.ids.filter(id=>!FEAT.includes(id)&&!LAUNCH.includes(id))})).filter(c=>c.ids.length));
+  else cats=CATS.filter(c=>c.k===curCat);
+  let html = cats.map(c=>{
+    let items=c.ids.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
+    if(words.length) items=items.filter(x=>{const h=hay(x,c);return words.every(w=>h.includes(w));});
+    return items.length ? `<div class="cat">${c.t}</div>`+items.map(itemHTML).join("") : "";
+  }).join("");
+  if(!html && curCat==="fav" && !words.length) html=`<div class="none">♡ Henüz favoriniz yok.<br>Ürün kartındaki kalbe dokunarak favorilere ekleyebilirsiniz.</div>`;
+  if(!html) html=`<div class="none">😕 "${esc(qry)}" için ürün bulunamadı.<br>Sipariş notuna yazabilirsiniz; talebe göre yeni ürün ekliyoruz.</div>`;
+  $("#list").innerHTML = html;
+  $("#side").innerHTML = `<h4>Kategoriler</h4><button data-cat="all" class="${curCat==="all"?"on":""}">Tümü <small>${PRODUCTS.filter(x=>!x.vb).length}</small></button><button data-cat="top" class="${curCat==="top"?"on":""}">Çok Satanlar <small>${TOP.length}</small></button><button data-cat="fav" class="${curCat==="fav"?"on":""}">Favorilerim <small>${FAV.length}</small></button>`+CATS.map(c=>`<button data-cat="${c.k}" class="${curCat===c.k?"on":""}">${c.t} <small>${c.ids.length}</small></button>`).join("")+`<button data-about="1">Hakkımızda</button>`;
+  const lines = PRODUCTS.filter(x=>cart[x.id]);
+  const cnt = lines.reduce((a,x)=>a+cart[x.id],0), tot = calc(lines).tot;
+  $("#bar").classList.toggle("on",cnt>0);
+  $("#bcount").textContent = cnt+" ürün";
+  $("#btotal").textContent = "Toplam "+fmt(tot)+((isColak()||tot>=FREE)?" · Kargo ücretsiz 🎉":"");
+}
+const trn=t=>(t||"").toLocaleLowerCase("tr").replace(/ç/g,"c").replace(/ş/g,"s").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ğ/g,"g");
+const CODES={ibb:{label:"İBB indirimi",free:false,rate:15}};
+const codeOf=v=>{const n=trn(v).replace(/\s+/g," ").trim().replace(/[^a-z ]/g,"");if(n==="ibb"||n==="ibb indirimi")return"ibb";return null;};
+let CODE=(()=>{const m=(location.search+location.hash).match(/[?&#]k=(\w+)/i);let c=m&&CODES[m[1].toLowerCase()]?m[1].toLowerCase():null;if(!c){try{c=localStorage.getItem("kod")}catch(e){}}return c&&CODES[c]?c:null;})();
+if(CODE){try{localStorage.setItem("kod",CODE)}catch(e){}}
+const dInfo=()=>{const nm=codeOf(($("#nm")||{}).value);const c=CODE||nm;return c?CODES[c]:null;};
+const isColak=()=>!!(dInfo()&&dInfo().free);
+function calc(lines){ const sub=lines.reduce((a,x)=>a+cart[x.id]*x.p,0); const d=dInfo(); const rate=d?d.rate:0; const disc=d?Math.round(sub*rate)/100:0; return {sub,disc,tot:sub-disc,label:d?d.label:"",rate}; }
+const pay=()=>document.querySelector("input[name=pay]:checked").value;
+function message(){
+  const lines = PRODUCTS.filter(x=>cart[x.id]);
+  const C = calc(lines), tot = C.tot;
+  let t = "Merhaba, sipariş vermek istiyorum:\n";
+  lines.forEach(x=>{ t += "• BioBellinda "+x.n+" "+x.s+" × "+cart[x.id]+" = "+fmt(cart[x.id]*x.p)+"\n"; });
+  if(C.disc) t += ""+C.label+" (%"+C.rate+"): -"+fmt(C.disc)+"\n";
+  t += "Toplam: "+fmt(tot)+((isColak()||tot>=FREE)?" (kargo ücretsiz)":"")+"\nÖdeme: "+pay();
+  const nm=$("#nm").value.trim(), ph=$("#ph").value.trim(), ad=$("#ad").value.trim();
+  if(nm) t += "\nAd: "+nm; if(ph) t += "\nTelefon: "+ph; if(ad) t += "\nAdres/Not: "+ad;
+  return t;
+}
+function payInfo(){
+  $("#payinfo").textContent = pay()==="Nakit" ? "Nakit ödeme yalnızca İstanbul içi teslimatta geçerlidir. Ödemeyi teslimatta nakit yaparsınız. Siparişiniz WhatsApp ile bize ulaşır." : "Siparişiniz WhatsApp ile bize ulaşır; havale için IBAN bilgisi siparişiniz onaylandıktan sonra WhatsApp'tan size iletilir.";
+}
+function dialogSum(){
+  payInfo();
+  const lines = PRODUCTS.filter(x=>cart[x.id]);
+  const C = calc(lines), tot = C.tot;
+  $("#sum").innerHTML = lines.map(x=>`<div><span>BioBellinda ${esc(x.n)} × ${cart[x.id]}</span><b>${fmt(cart[x.id]*x.p)}</b></div>`).join("")+(C.disc?`<div style="color:#0f7a5a"><span>🎁 ${C.label} (%${C.rate})</span><b>-${fmt(C.disc)}</b></div>`:"")+`<div><span>Toplam</span><b>${fmt(tot)}</b></div>`;
+  $("#wa").href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message());
+}
+$("#list").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-id]"); if(!b) return;
+  const id=b.dataset.id; cart[id]=Math.max(0,(cart[id]||0)+Number(b.dataset.d)); if(!cart[id]) delete cart[id]; render();
+});
+
+let curP=null;
+function openInfo(id){
+  const x=PRODUCTS.find(p=>p.id===id), d=DET[id]||{}; if(!x) return; curP=id;
+  const pic = x.img ? `<img src="${x.img}" alt="${esc(x.n)}">` : bottle(x.c);
+  $("#pbody").innerHTML = pic+`<h2 style="margin:4px 0 0">BioBellinda ${esc(x.n)}</h2><div class="s">${esc(x.s)} · <b style="color:var(--brand)">${fmt(x.p)}</b></div>`
+    +(d.o?`<h3>Ne işe yarar?</h3><p>${esc(d.o)}</p>`:"")
+    +(d.f&&d.f.length?`<h3>Özellikler</h3><ul>${d.f.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"")
+    +(d.k?`<h3>Kullanım</h3><p>${esc(d.k)}</p>`:"")
+    +(d.w?`<div class="warn">⚠️ ${esc(d.w)}</div>`:"")
+    +`<h3>Yorumlar</h3><div class="cm">`+((COMMENTS[id]||[]).map(c=>`<div class="one"><b>${esc(c.ad)}</b>${esc(c.yorum)}</div>`).join("")||`<div class="empty">Henüz yorum yok. İlk yorumu siz yazın!</div>`)+`</div>`
+    +`<div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost" id="pfav">${isFav(id)?"♥ Favorilerde":"♡ Beğen"}</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Merhaba, BioBellinda "+x.n+" ürünü hakkında yorumum:\n")}">💬 Yorum yaz</a></div>`;
+  $("#pfav").onclick=()=>toggleFav(id);
+  $("#pdlg").showModal(); $("#pdlg").scrollTop=0;
+}
+$("#list").addEventListener("click",e=>{ const f=e.target.closest("[data-fav]"); if(f){ toggleFav(f.dataset.fav); return; } if(e.target.closest("button")) return; const i=e.target.closest("[data-info]"); if(i) openInfo(i.dataset.info); });
+$("#pclose").onclick=()=>$("#pdlg").close();
+$("#padd").onclick=()=>{ if(curP){ cart[curP]=(cart[curP]||0)+1; render(); } $("#pdlg").close(); };
+$("#side").addEventListener("click",e=>{ if(e.target.closest("[data-about]")){ $("#adlg").showModal(); $("#adlg").scrollTop=0; return; } const b=e.target.closest("[data-cat]"); if(!b) return; curCat=b.dataset.cat; render(); window.scrollTo({top:0,behavior:"smooth"});});
+$("#q").addEventListener("input",e=>{qry=e.target.value; render();});
+
+function cartView(){
+  const lines=PRODUCTS.filter(x=>cart[x.id]);
+  if(!lines.length){ $("#cbody").innerHTML='<div class="none">Sepetiniz boş.</div>'; $("#cgo").disabled=true; return; }
+  $("#cgo").disabled=false;
+  const C=calc(lines), tot=C.tot, cnt=lines.reduce((a,x)=>a+cart[x.id],0);
+  $("#cbody").innerHTML=lines.map(x=>`<div class="cl"><div class="ci">${x.img?`<img src="${x.img}" alt="">`:bottle(x.c)}</div><div class="cn">BioBellinda ${esc(x.n)}<small>${esc(x.s)} · ${fmt(x.p)}</small></div><div class="step"><button data-c="-1" data-id="${x.id}" aria-label="Azalt">−</button><b>${cart[x.id]}</b><button data-c="1" data-id="${x.id}" aria-label="Artır">+</button></div><button class="rm" data-c="rm" data-id="${x.id}" aria-label="Kaldır">🗑</button></div>`).join("")
+   +`${C.disc?`<div class="ctot" style="font-weight:500"><span>Ara toplam</span><span>${fmt(C.sub)}</span></div><div class="ctot" style="color:#0f7a5a"><span>🎁 ${C.label} (%${C.rate})</span><span>-${fmt(C.disc)}</span></div>`:""}<div class="ctot"><span>Toplam (${cnt} ürün)</span><span>${fmt(tot)}</span></div>${(isColak()||tot>=FREE)?`<div class="free ok">🎉 Kargo ücretsiz!</div>`:`<div class="free">🚚 ${fmt(FREE-tot)} daha ekleyin, kargo ücretsiz olsun (${fmt(FREE)} ve üzeri)</div>`}${CODE?`<div class="free ok" style="margin-top:8px">✅ ${CODES[CODE].label} uygulandı</div>`:`<div style="display:flex;gap:6px;margin-top:10px"><input id="kod" placeholder="İndirim kodu veya adınız" style="flex:1"><button class="btn ghost" id="kodok" type="button">Uygula</button></div><div id="kodmsg" style="font-size:13px;margin-top:4px"></div>`}<div class="cnote">Teslimat bilgileriniz ve ödeme yöntemi bir sonraki adımda.</div>`;
+}
+$("#cbody").addEventListener("click",e=>{
+  if(e.target.id==="kodok"){ const v=$("#kod").value; const c=codeOf(v); if(c){ CODE=c; try{localStorage.setItem("kod",c)}catch(x){} render(); cartView(); } else { $("#kodmsg").textContent="Kod geçerli değil."; $("#kodmsg").style.color="#b42318"; } return; }
+  const b=e.target.closest("button[data-c]"); if(!b) return; const id=b.dataset.id;
+  if(b.dataset.c==="rm") delete cart[id]; else { cart[id]=Math.max(0,(cart[id]||0)+Number(b.dataset.c)); if(!cart[id]) delete cart[id]; }
+  render(); cartView();
+});
+document.addEventListener("click",e=>{ if(e.target.id==="alink"){ e.preventDefault(); $("#adlg").showModal(); $("#adlg").scrollTop=0; } });
+$("#fwa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Merhaba, bilgi almak istiyorum.");
+$("#aclose").onclick=()=>$("#adlg").close();
+$("#awa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Merhaba, bilgi almak istiyorum.");
+$("#ccont").onclick=()=>$("#cdlg").close();
+let MEM=null; try{MEM=JSON.parse(localStorage.getItem("uye")||"null")}catch(e){}
+function goPay(){ if(MEM){ if(!$("#nm").value) $("#nm").value=MEM.n; if(!$("#ph").value) $("#ph").value=MEM.p; } $("#cdlg").close(); dialogSum(); render(); $("#dlg").showModal(); }
+$("#cgo").onclick=()=>{ if(MEM){ goPay(); return; } $("#cdlg").close(); $("#lge").textContent=""; $("#lg").showModal(); };
+$("#lgx").onclick=()=>{ $("#lg").close(); cartView(); $("#cdlg").showModal(); };
+$("#lgok").onclick=()=>{ const n=$("#lgn").value.trim(), p=$("#lgp").value.replace(/\D/g,"");
+  if(n.length<3||!n.includes(" ")){ $("#lge").textContent="Lütfen adınızı ve soyadınızı yazın."; return; }
+  if(p.length<10){ $("#lge").textContent="Lütfen geçerli bir telefon numarası yazın."; return; }
+  MEM={n:n,p:$("#lgp").value.trim()}; try{localStorage.setItem("uye",JSON.stringify(MEM))}catch(e){}
+  $("#lg").close(); goPay(); };
+$("#open").onclick=()=>{ cartView(); $("#cdlg").showModal(); };
+$("#close").onclick=()=>{ $("#dlg").close(); cartView(); $("#cdlg").showModal(); };
+["nm","ph","ad"].forEach(i=>$("#"+i).addEventListener("input",()=>{dialogSum();render();}));
+document.querySelectorAll("input[name=pay]").forEach(r=>r.addEventListener("change",dialogSum));
+/* Kendi paketini oluştur */
+const BUN_OFF=0.10; let BSEL={}, BN=0;
+const bElig=()=>PRODUCTS.filter(x=>!x.vb&&!CATS[0].ids.includes(x.id));
+const bCnt=()=>Object.values(BSEL).reduce((a,b)=>a+b,0);
+const bSub=()=>Object.keys(BSEL).reduce((a,id)=>a+BSEL[id]*PRODUCTS.find(p=>p.id===id).p,0);
+const bPrice=sub=>Math.floor(sub*(1-BUN_OFF))-0.01;
+function bView(){
+  const w=norm($("#bq").value).split(" ").filter(Boolean), box=$("#bl"), st=box.scrollTop;
+  const rows=bElig().filter(x=>{const h=norm(x.n+" "+x.s);return w.every(t=>h.includes(t));});
+  box.innerHTML=rows.map(x=>{const q=BSEL[x.id]||0;return `<div class="cl"><div class="ci">${x.img?`<img src="${x.img}" alt="">`:bottle(x.c)}</div><div class="cn">${esc(x.n)}<small>${esc(x.s)} · ${fmt(x.p)}</small></div><div class="step"><button data-b="-1" data-id="${x.id}" aria-label="Azalt">−</button><b>${q}</b><button data-b="1" data-id="${x.id}" aria-label="Artır">+</button></div></div>`}).join("")||'<div class="none">Ürün bulunamadı.</div>';
+  box.scrollTop=st;
+  const n=bCnt(), sub=bSub();
+  $("#bs").innerHTML=n<3?`<b>${n}/3 ürün seçildi.</b> ${3-n} ürün daha seç.`+(n?` <span style="color:var(--muted)">(şu an ${fmt(sub)})</span>`:""):`<b>3/3 ürün seçildi.</b><br>Ayrı ayrı ${fmt(sub)} yerine paketle <b style="color:#0f7a5a">${fmt(bPrice(sub))}</b> (%10 indirim)`;
+  $("#bok").disabled=n!==3;
+}
+$("#bopen").onclick=()=>{BSEL={};$("#bq").value="";bView();$("#bdlg").showModal();$("#bdlg").scrollTop=0;};
+$("#bx").onclick=()=>$("#bdlg").close();
+$("#bq").addEventListener("input",bView);
+$("#bl").addEventListener("click",e=>{const b=e.target.closest("button[data-b]");if(!b)return;const id=b.dataset.id,d=Number(b.dataset.b),n=bCnt();
+  if(d>0&&n>=3)return; BSEL[id]=Math.max(0,(BSEL[id]||0)+d); if(!BSEL[id])delete BSEL[id]; bView();});
+$("#bok").onclick=()=>{ if(bCnt()!==3)return;
+  const ids=Object.keys(BSEL), names=[]; ids.forEach(id=>{const x=PRODUCTS.find(p=>p.id===id);for(let i=0;i<BSEL[id];i++)names.push(x.n);});
+  const sub=bSub(), id="kp"+(++BN);
+  const gift="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#fde7ef"/><text x="32" y="44" font-size="34" text-anchor="middle">🎁</text></svg>');
+  PRODUCTS.push({id,n:"Kendi Paketim: "+names.join(" + "),s:"3 ürünlük paket",p:bPrice(sub),c:"#e0457b",img:gift,d:"",vb:1});
+  DET[id]={o:"Kendi seçtiğin 3 ürünlük paket.",f:names.slice()};
+  cart[id]=1; $("#bdlg").close(); render(); cartView(); $("#cdlg").showModal(); };
+
+/* Uygulama: sepeti hatırla */
+try{const sc=JSON.parse(localStorage.getItem("sepet")||"{}");Object.keys(sc).forEach(id=>{if(PRODUCTS.some(p=>p.id===id&&!p.vb)&&sc[id]>0)cart[id]=sc[id];});}catch(e){}
+const _render=render; render=function(){_render();try{const s={};Object.keys(cart).forEach(id=>{if(!id.startsWith("kp"))s[id]=cart[id];});localStorage.setItem("sepet",JSON.stringify(s));}catch(e){}};
+/* Uygulama: servis çalışanı (otomatik güncelleme) ve yükleme düğmesi */
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") r.update().catch(()=>{}); }); }).catch(()=>{}));
+}
+(function(){
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(standalone) return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const bar=document.createElement("div"); bar.id="inst";
+  bar.style.cssText="display:none;max-width:1240px;margin:0 auto;padding:10px 20px;background:#c9b47c;color:#173a30;font-size:14px;font-weight:600;align-items:center;gap:10px;justify-content:space-between";
+  bar.innerHTML='<span id="insttxt">📲 BioBellinda uygulamasını telefonunuza ekleyin</span><span style="display:flex;gap:6px"><button id="instgo" class="btn" style="padding:8px 14px;background:#173a30;color:#fff">Yükle</button><button id="instx" class="btn" style="padding:8px 10px;background:transparent;color:#173a30" aria-label="Kapat">✕</button></span>';
+  document.querySelector(".trust").after(bar);
+  let dismissed=false; try{dismissed=localStorage.getItem("instx")==="1"}catch(e){}
+  document.getElementById("instx").onclick=()=>{bar.style.display="none";try{localStorage.setItem("instx","1")}catch(e){}};
+  let deferred=null;
+  window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; if(!dismissed) bar.style.display="flex"; });
+  document.getElementById("instgo").onclick=async()=>{
+    if(deferred){ deferred.prompt(); await deferred.userChoice; deferred=null; bar.style.display="none"; }
+    else if(ios){ alert("iPhone'da yüklemek için:\n1) Safari'de alttaki Paylaş (□↑) düğmesine dokunun\n2) \"Ana Ekrana Ekle\"yi seçin\n3) \"Ekle\"ye dokunun"); }
+  };
+  if(ios && !dismissed){ bar.style.display="flex"; document.getElementById("insttxt").textContent="📲 Uygulama olarak ekleyin: Paylaş → Ana Ekrana Ekle"; }
+  window.addEventListener("appinstalled",()=>{ bar.style.display="none"; });
+})();
+render();
+(function(){ let seen=false; try{seen=localStorage.getItem("ann1")==="1"}catch(e){}
+  const done=()=>{ try{localStorage.setItem("ann1","1")}catch(e){} $("#ann").close(); };
+  $("#annX").onclick=done; $("#annGo").onclick=()=>{ done(); curCat="paket"; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+  if(!seen) setTimeout(()=>{ try{$("#ann").showModal()}catch(e){} },600); })();
+</script>
+</body>
+</html>

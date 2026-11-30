@@ -1,0 +1,21 @@
+BIOBELLINDA UYGULAMASI – YAYINLAMA REHBERİ
+==========================================
+
+1) Bu klasörü (index.html, img, icons, manifest.json, sw.js) olduğu gibi
+   ücretsiz bir siteye yükleyin. En kolayı:
+   https://app.netlify.com/drop  -> klasörü sürükleyip bırakın.
+   (Ücretsiz hesap açarsanız site kalıcı olur ve aynı adrese güncelleme yüklersiniz.)
+
+2) Size verilen adresi (örn. https://biobellinda.netlify.app) müşterilere gönderin.
+
+3) Müşteri telefona nasıl yükler?
+   - Android (Chrome): Sayfanın üstündeki "Yükle" düğmesine dokunur.
+   - iPhone (Safari): Paylaş (□↑) -> "Ana Ekrana Ekle".
+
+GÜNCELLEMELER OTOMATİK
+----------------------
+Fiyat, ürün veya metin değiştiğinde yeni dosyaları AYNI siteye tekrar yükleyin
+(Netlify'da: Deploys -> dosyaları sürükleyip bırakın).
+Müşterilerin uygulaması bir sonraki açılışta yeni sürümü kendiliğinden gösterir;
+kimsenin uygulamayı silip yeniden yüklemesi gerekmez.
+İnternet yokken uygulama son görülen sürümle açılır.
