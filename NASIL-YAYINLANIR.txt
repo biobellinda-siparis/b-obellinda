@@ -1,21 +1,14 @@
-BIOBELLINDA UYGULAMASI – YAYINLAMA REHBERİ
-==========================================
+BIOBELLINDA SİPARİŞ UYGULAMASI
+==============================
 
-1) Bu klasörü (index.html, img, icons, manifest.json, sw.js) olduğu gibi
-   ücretsiz bir siteye yükleyin. En kolayı:
-   https://app.netlify.com/drop  -> klasörü sürükleyip bırakın.
-   (Ücretsiz hesap açarsanız site kalıcı olur ve aynı adrese güncelleme yüklersiniz.)
+Uygulama adresi:
+https://biobellinda-siparis.github.io/b-obellinda/
 
-2) Size verilen adresi (örn. https://biobellinda.netlify.app) müşterilere gönderin.
+Müşteri telefona nasıl yükler?
+- Android (Chrome): Sayfanın üstündeki "Yükle" düğmesine dokunur.
+- iPhone (Safari): Paylaş (□↑) -> "Ana Ekrana Ekle".
 
-3) Müşteri telefona nasıl yükler?
-   - Android (Chrome): Sayfanın üstündeki "Yükle" düğmesine dokunur.
-   - iPhone (Safari): Paylaş (□↑) -> "Ana Ekrana Ekle".
+Sipariş WhatsApp hattı: 0501 627 13 08
 
-GÜNCELLEMELER OTOMATİK
-----------------------
-Fiyat, ürün veya metin değiştiğinde yeni dosyaları AYNI siteye tekrar yükleyin
-(Netlify'da: Deploys -> dosyaları sürükleyip bırakın).
-Müşterilerin uygulaması bir sonraki açılışta yeni sürümü kendiliğinden gösterir;
-kimsenin uygulamayı silip yeniden yüklemesi gerekmez.
-İnternet yokken uygulama son görülen sürümle açılır.
+Güncellemeler otomatik: GitHub'daki dosyalar değişince
+müşterinin uygulaması bir sonraki açılışta yeni sürümü gösterir.
