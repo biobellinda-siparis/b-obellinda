@@ -473,8 +473,10 @@ let CODE=(()=>{const m=(location.search+location.hash).match(/[?&#]k=(\w+)/i);le
 if(CODE){try{localStorage.setItem("kod",CODE)}catch(e){}}
 const dInfo=()=>{const nm=codeOf(($("#nm")||{}).value);const c=CODE||nm;return c?CODES[c]:null;};
 const isColak=()=>!!(dInfo()&&dInfo().free);
+const PKT_IDS=["p3x","sp3","sp2","paket3","paket2","ik_leke","ik_camasir","ik_wc","ik_genel","ik_firin","ik_mineralli"];
+const isPkt=x=>!!x.vb||PKT_IDS.indexOf(x.id)>-1;
 const PKT_WARN="Paket alımında paket indirimi zaten uygulandığı için indirim kodu ek olarak uygulanmaz.";
-function calc(lines){ const sub=lines.reduce((a,x)=>a+cart[x.id]*x.p,0); const base=lines.filter(x=>!x.vb).reduce((a,x)=>a+cart[x.id]*x.p,0); const hasPkt=lines.some(x=>x.vb); const d=dInfo(); const rate=d?d.rate:0; const disc=d?Math.round(base*rate)/100:0; return {sub,disc,tot:sub-disc,label:d?d.label:"",rate,warn:(d&&hasPkt)?PKT_WARN:""}; }
+function calc(lines){ const sub=lines.reduce((a,x)=>a+cart[x.id]*x.p,0); const base=lines.filter(x=>!isPkt(x)).reduce((a,x)=>a+cart[x.id]*x.p,0); const hasPkt=lines.some(isPkt); const d=dInfo(); const rate=d?d.rate:0; const disc=d?Math.round(base*rate)/100:0; return {sub,disc,tot:sub-disc,label:d?d.label:"",rate,warn:(d&&hasPkt)?PKT_WARN:""}; }
 const pay=()=>document.querySelector("input[name=pay]:checked").value;
 function message(){
   const lines = PRODUCTS.filter(x=>cart[x.id]);
