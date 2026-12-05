@@ -473,7 +473,8 @@ let CODE=(()=>{const m=(location.search+location.hash).match(/[?&#]k=(\w+)/i);le
 if(CODE){try{localStorage.setItem("kod",CODE)}catch(e){}}
 const dInfo=()=>{const nm=codeOf(($("#nm")||{}).value);const c=CODE||nm;return c?CODES[c]:null;};
 const isColak=()=>!!(dInfo()&&dInfo().free);
-function calc(lines){ const sub=lines.reduce((a,x)=>a+cart[x.id]*x.p,0); const d=dInfo(); const rate=d?d.rate:0; const disc=d?Math.round(sub*rate)/100:0; return {sub,disc,tot:sub-disc,label:d?d.label:"",rate}; }
+const PKT_WARN="Paket alımında paket indirimi zaten uygulandığı için indirim kodu ek olarak uygulanmaz.";
+function calc(lines){ const sub=lines.reduce((a,x)=>a+cart[x.id]*x.p,0); const base=lines.filter(x=>!x.vb).reduce((a,x)=>a+cart[x.id]*x.p,0); const hasPkt=lines.some(x=>x.vb); const d=dInfo(); const rate=d?d.rate:0; const disc=d?Math.round(base*rate)/100:0; return {sub,disc,tot:sub-disc,label:d?d.label:"",rate,warn:(d&&hasPkt)?PKT_WARN:""}; }
 const pay=()=>document.querySelector("input[name=pay]:checked").value;
 function message(){
   const lines = PRODUCTS.filter(x=>cart[x.id]);
@@ -481,6 +482,7 @@ function message(){
   let t = "Merhaba, sipariş vermek istiyorum:\n";
   lines.forEach(x=>{ t += "• BioBellinda "+x.n+" "+x.s+" × "+cart[x.id]+" = "+fmt(cart[x.id]*x.p)+"\n"; });
   if(C.disc) t += ""+C.label+" (%"+C.rate+"): -"+fmt(C.disc)+"\n";
+  if(C.warn) t += "Not: Paket alımında paket indirimi uygulandığı için kod paket ürününe uygulanmadı.\n";
   t += "Toplam: "+fmt(tot)+((isColak()||tot>=FREE)?" (kargo ücretsiz)":"")+"\nÖdeme: "+pay();
   const nm=$("#nm").value.trim(), ph=$("#ph").value.trim(), ad=$("#ad").value.trim();
   if(nm) t += "\nAd: "+nm; if(ph) t += "\nTelefon: "+ph; if(ad) t += "\nAdres/Not: "+ad;
@@ -493,7 +495,7 @@ function dialogSum(){
   payInfo();
   const lines = PRODUCTS.filter(x=>cart[x.id]);
   const C = calc(lines), tot = C.tot;
-  $("#sum").innerHTML = lines.map(x=>`<div><span>BioBellinda ${esc(x.n)} × ${cart[x.id]}</span><b>${fmt(cart[x.id]*x.p)}</b></div>`).join("")+(C.disc?`<div style="color:#0f7a5a"><span>🎁 ${C.label} (%${C.rate})</span><b>-${fmt(C.disc)}</b></div>`:"")+`<div><span>Toplam</span><b>${fmt(tot)}</b></div>`;
+  $("#sum").innerHTML = lines.map(x=>`<div><span>BioBellinda ${esc(x.n)} × ${cart[x.id]}</span><b>${fmt(cart[x.id]*x.p)}</b></div>`).join("")+(C.disc?`<div style="color:#0f7a5a"><span>🎁 ${C.label} (%${C.rate})</span><b>-${fmt(C.disc)}</b></div>`:"")+(C.warn?`<div style="color:#b45309;font-size:13px">⚠️ ${C.warn}</div>`:"")+`<div><span>Toplam</span><b>${fmt(tot)}</b></div>`;
   $("#wa").href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message());
 }
 $("#list").addEventListener("click",e=>{
@@ -527,7 +529,7 @@ function cartView(){
   $("#cgo").disabled=false;
   const C=calc(lines), tot=C.tot, cnt=lines.reduce((a,x)=>a+cart[x.id],0);
   $("#cbody").innerHTML=lines.map(x=>`<div class="cl"><div class="ci">${x.img?`<img src="${x.img}" alt="">`:bottle(x.c)}</div><div class="cn">BioBellinda ${esc(x.n)}<small>${esc(x.s)} · ${fmt(x.p)}</small></div><div class="step"><button data-c="-1" data-id="${x.id}" aria-label="Azalt">−</button><b>${cart[x.id]}</b><button data-c="1" data-id="${x.id}" aria-label="Artır">+</button></div><button class="rm" data-c="rm" data-id="${x.id}" aria-label="Kaldır">🗑</button></div>`).join("")
-   +`${C.disc?`<div class="ctot" style="font-weight:500"><span>Ara toplam</span><span>${fmt(C.sub)}</span></div><div class="ctot" style="color:#0f7a5a"><span>🎁 ${C.label} (%${C.rate})</span><span>-${fmt(C.disc)}</span></div>`:""}<div class="ctot"><span>Toplam (${cnt} ürün)</span><span>${fmt(tot)}</span></div>${(isColak()||tot>=FREE)?`<div class="free ok">🎉 Kargo ücretsiz!</div>`:`<div class="free">🚚 ${fmt(FREE-tot)} daha ekleyin, kargo ücretsiz olsun (${fmt(FREE)} ve üzeri)</div>`}${CODE?`<div class="free ok" style="margin-top:8px">✅ ${CODES[CODE].label} uygulandı</div>`:`<div style="display:flex;gap:6px;margin-top:10px"><input id="kod" placeholder="İndirim kodu veya adınız" style="flex:1"><button class="btn ghost" id="kodok" type="button">Uygula</button></div><div id="kodmsg" style="font-size:13px;margin-top:4px"></div>`}<div class="cnote">Teslimat bilgileriniz ve ödeme yöntemi bir sonraki adımda.</div>`;
+   +`${C.disc?`<div class="ctot" style="font-weight:500"><span>Ara toplam</span><span>${fmt(C.sub)}</span></div><div class="ctot" style="color:#0f7a5a"><span>🎁 ${C.label} (%${C.rate})</span><span>-${fmt(C.disc)}</span></div>`:""}<div class="ctot"><span>Toplam (${cnt} ürün)</span><span>${fmt(tot)}</span></div>${C.warn?`<div class="free" style="margin-top:6px;color:#b45309">⚠️ ${C.warn}</div>`:""}${(isColak()||tot>=FREE)?`<div class="free ok">🎉 Kargo ücretsiz!</div>`:`<div class="free">🚚 ${fmt(FREE-tot)} daha ekleyin, kargo ücretsiz olsun (${fmt(FREE)} ve üzeri)</div>`}${CODE?`<div class="free ok" style="margin-top:8px">✅ ${CODES[CODE].label} uygulandı</div>`:`<div style="display:flex;gap:6px;margin-top:10px"><input id="kod" placeholder="İndirim kodu veya adınız" style="flex:1"><button class="btn ghost" id="kodok" type="button">Uygula</button></div><div id="kodmsg" style="font-size:13px;margin-top:4px"></div>`}<div class="cnote">Teslimat bilgileriniz ve ödeme yöntemi bir sonraki adımda.</div>`;
 }
 $("#cbody").addEventListener("click",e=>{
   if(e.target.id==="kodok"){ const v=$("#kod").value; const c=codeOf(v); if(c){ CODE=c; try{localStorage.setItem("kod",c)}catch(x){} render(); cartView(); } else { $("#kodmsg").textContent="Kod geçerli değil."; $("#kodmsg").style.color="#b42318"; } return; }
