@@ -277,7 +277,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   <div class="actions"><button class="btn ghost" id="bx">Vazgeç</button><button class="btn dark" id="bok" disabled>Sepete ekle</button></div>
 </dialog>
 <dialog id="cdlg">
-  <h2>🛒 Sepetiniz</h2>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0">🛒 Sepetiniz</h2><button id="cx" type="button" aria-label="Kapat" style="border:0;background:var(--soft,#eee);width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;color:inherit">✕</button></div>
   <div id="cbody"></div>
   <div class="actions">
     <button class="btn ghost" id="ccont">Alışverişe devam</button>
@@ -442,7 +442,9 @@ function itemHTML(x){
     const ctrl = q ? `<div class="step"><button data-d="-1" data-id="${x.id}" aria-label="Azalt">−</button><b>${q}</b><button data-d="1" data-id="${x.id}" aria-label="Artır">+</button></div>` : `<button class="add" data-d="1" data-id="${x.id}">Sepete ekle</button>`;
     return `<div class="item${q?" has":""}${LAUNCH.includes(x.id)?" launch":""}"><button class="heart${isFav(x.id)?" on":""}" data-fav="${x.id}" aria-label="Beğen">${isFav(x.id)?"♥":"♡"}</button><div class="pic" data-info="${x.id}">${pic}</div><div class="t">${LAUNCH.includes(x.id)?`<span class="badge lb">Yeni · Lansmana özel fiyat</span>`:(RANK[x.id]?`<span class="badge">#${RANK[x.id]} Çok satan</span>`:"")}<div class="n" data-info="${x.id}">BioBellinda ${esc(x.n)} <span class="more" data-info="${x.id}">Detay ›</span></div><div class="s">${esc(x.s)}</div><div class="d">${esc(x.d||"")}</div><div class="row"><div class="price">${fmt(x.p)}${LAUNCH.includes(x.id)?`<small class="lp">Lansmana özel fiyat</small>`:""}</div>${ctrl}</div></div></div>`;
 }
+var hadItems=false;
 function render(){
+  const nItems=Object.keys(cart).length; if(hadItems&&!nItems&&typeof CODE!=="undefined") CODE=null; hadItems=nItems>0;
   const words=norm(qry).split(" ").filter(Boolean);
   const VIRT={top:{k:"top",t:"Çok Satanlar",i:"⭐",ids:TOP},fav:{k:"fav",t:"Favorilerim",i:"❤️",ids:FAV}};
   const FEAT=["leke","camasir","wc","firin"];
@@ -469,8 +471,7 @@ function render(){
 const trn=t=>(t||"").toLocaleLowerCase("tr").replace(/ç/g,"c").replace(/ş/g,"s").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ğ/g,"g");
 const CODES={ibb:{label:"İBB indirimi",free:false,rate:15}};
 const codeOf=v=>{const n=trn(v).replace(/\s+/g," ").trim().replace(/[^a-z ]/g,"");if(n==="ibb"||n==="ibb indirimi")return"ibb";return null;};
-let CODE=(()=>{const m=(location.search+location.hash).match(/[?&#]k=(\w+)/i);let c=m&&CODES[m[1].toLowerCase()]?m[1].toLowerCase():null;if(!c){try{c=localStorage.getItem("kod")}catch(e){}}return c&&CODES[c]?c:null;})();
-if(CODE){try{localStorage.setItem("kod",CODE)}catch(e){}}
+let CODE=(()=>{const m=(location.search+location.hash).match(/[?&#]k=(\w+)/i);let c=m&&CODES[m[1].toLowerCase()]?m[1].toLowerCase():null;try{localStorage.removeItem("kod")}catch(e){}return c&&CODES[c]?c:null;})();
 const dInfo=()=>{const nm=codeOf(($("#nm")||{}).value);const c=CODE||nm;return c?CODES[c]:null;};
 const isColak=()=>!!(dInfo()&&dInfo().free);
 const PKT_IDS=["p3x","sp3","sp2","paket3","paket2","ik_leke","ik_camasir","ik_wc","ik_genel","ik_firin","ik_mineralli"];
@@ -527,14 +528,14 @@ $("#q").addEventListener("input",e=>{qry=e.target.value; render();});
 
 function cartView(){
   const lines=PRODUCTS.filter(x=>cart[x.id]);
-  if(!lines.length){ $("#cbody").innerHTML='<div class="none">Sepetiniz boş.</div>'; $("#cgo").disabled=true; return; }
+  if(!lines.length){ CODE=null; $("#cbody").innerHTML='<div class="none">Sepetiniz boş.</div>'; $("#cgo").disabled=true; return; }
   $("#cgo").disabled=false;
   const C=calc(lines), tot=C.tot, cnt=lines.reduce((a,x)=>a+cart[x.id],0);
   $("#cbody").innerHTML=lines.map(x=>`<div class="cl"><div class="ci">${x.img?`<img src="${x.img}" alt="">`:bottle(x.c)}</div><div class="cn">BioBellinda ${esc(x.n)}<small>${esc(x.s)} · ${fmt(x.p)}</small></div><div class="step"><button data-c="-1" data-id="${x.id}" aria-label="Azalt">−</button><b>${cart[x.id]}</b><button data-c="1" data-id="${x.id}" aria-label="Artır">+</button></div><button class="rm" data-c="rm" data-id="${x.id}" aria-label="Kaldır">🗑</button></div>`).join("")
    +`${C.disc?`<div class="ctot" style="font-weight:500"><span>Ara toplam</span><span>${fmt(C.sub)}</span></div><div class="ctot" style="color:#0f7a5a"><span>🎁 ${C.label} (%${C.rate})</span><span>-${fmt(C.disc)}</span></div>`:""}<div class="ctot"><span>Toplam (${cnt} ürün)</span><span>${fmt(tot)}</span></div>${C.warn?`<div class="free" style="margin-top:6px;color:#b45309">⚠️ ${C.warn}</div>`:""}${(isColak()||tot>=FREE)?`<div class="free ok">🎉 Kargo ücretsiz!</div>`:`<div class="free">🚚 ${fmt(FREE-tot)} daha ekleyin, kargo ücretsiz olsun (${fmt(FREE)} ve üzeri)</div>`}${CODE?`<div class="free ok" style="margin-top:8px">✅ ${CODES[CODE].label} uygulandı</div>`:`<div style="display:flex;gap:6px;margin-top:10px"><input id="kod" placeholder="İndirim kodu veya adınız" style="flex:1"><button class="btn ghost" id="kodok" type="button">Uygula</button></div><div id="kodmsg" style="font-size:13px;margin-top:4px"></div>`}<div class="cnote">Teslimat bilgileriniz ve ödeme yöntemi bir sonraki adımda.</div>`;
 }
 $("#cbody").addEventListener("click",e=>{
-  if(e.target.id==="kodok"){ const v=$("#kod").value; const c=codeOf(v); if(c){ CODE=c; try{localStorage.setItem("kod",c)}catch(x){} render(); cartView(); } else { $("#kodmsg").textContent="Kod geçerli değil."; $("#kodmsg").style.color="#b42318"; } return; }
+  if(e.target.id==="kodok"){ const v=$("#kod").value; const c=codeOf(v); if(c){ CODE=c; render(); cartView(); } else { $("#kodmsg").textContent="Kod geçerli değil."; $("#kodmsg").style.color="#b42318"; } return; }
   const b=e.target.closest("button[data-c]"); if(!b) return; const id=b.dataset.id;
   if(b.dataset.c==="rm") delete cart[id]; else { cart[id]=Math.max(0,(cart[id]||0)+Number(b.dataset.c)); if(!cart[id]) delete cart[id]; }
   render(); cartView();
@@ -544,6 +545,7 @@ $("#fwa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Merhaba, b
 $("#aclose").onclick=()=>$("#adlg").close();
 $("#awa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Merhaba, bilgi almak istiyorum.");
 $("#ccont").onclick=()=>$("#cdlg").close();
+$("#cx").onclick=()=>$("#cdlg").close();
 let MEM=null; try{MEM=JSON.parse(localStorage.getItem("uye")||"null")}catch(e){}
 function goPay(){ if(MEM){ if(!$("#nm").value) $("#nm").value=MEM.n; if(!$("#ph").value) $("#ph").value=MEM.p; } $("#cdlg").close(); dialogSum(); render(); $("#dlg").showModal(); }
 $("#cgo").onclick=()=>{ if(MEM){ goPay(); return; } $("#cdlg").close(); $("#lge").textContent=""; $("#lg").showModal(); };
