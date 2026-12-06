@@ -644,6 +644,7 @@ async function authCall(kind,body){
 function updHesap(){ const b=$("#hesap"); if(!b) return; b.textContent=AU&&MEM&&MEM.uid?"👤 "+String(MEM.n||"Hesabım").split(" ")[0]:(AU?"👤 Hesabım":"👤 Giriş yap"); }
 async function loadProfile(){
   if(!AU) { updHesap(); return; }
+  MEM={n:"",p:"",a:"",uid:AU.uid,email:AU.email};
   try{
     const d=await fsReq("GET","/uyeler/"+AU.uid);
     const o=fsd(d); MEM={n:o.ad||"",p:o.telefon||"",a:o.adres||"",uid:AU.uid,email:AU.email};
@@ -707,9 +708,9 @@ async function openAcc(){
 function renderAcc(){
   const m=MEM||{n:"",p:"",a:"",email:AU?AU.email:""};
   $("#acc_body").innerHTML=`<div style="color:#555;font-size:13px;margin-bottom:6px">${esc(AU?AU.email:"")}</div>
-  <label class="l" for="ac_ad">Adınız Soyadınız</label><input id="ac_ad" value="${esc(m.n)}" autocomplete="name">
-  <label class="l" for="ac_tel">Telefon</label><input id="ac_tel" value="${esc(m.p)}" inputmode="tel" autocomplete="tel">
-  <label class="l" for="ac_adr">Teslimat adresi</label><textarea id="ac_adr" rows="3" autocomplete="street-address">${esc(m.a)}</textarea>
+  <label class="l" for="ac_ad">Adınız Soyadınız</label><input id="ac_ad" value="${esc(m.n||"")}" autocomplete="name">
+  <label class="l" for="ac_tel">Telefon</label><input id="ac_tel" value="${esc(m.p||"")}" inputmode="tel" autocomplete="tel">
+  <label class="l" for="ac_adr">Teslimat adresi</label><textarea id="ac_adr" rows="3" autocomplete="street-address">${esc(m.a||"")}</textarea>
   <div id="ac_msg" style="font-size:13px;margin-top:6px;min-height:16px"></div>
   <div style="display:flex;gap:8px;margin-top:6px"><button class="btn dark" id="ac_save" type="button" style="flex:1">Kaydet</button><button class="btn ghost" id="ac_out" type="button" style="flex:1">Çıkış yap</button></div>
   <h3 style="margin:16px 0 6px">Siparişlerim</h3><div id="ac_orders" style="font-size:13.5px;color:var(--muted)">Yükleniyor…</div>
