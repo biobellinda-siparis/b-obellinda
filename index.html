@@ -215,7 +215,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   <h1>Doğa dostu, etkili ve temiz formüller</h1>
   <p>Orijinal BioBellinda ürünleri. Ürünleri seçin, siparişinizi WhatsApp'tan iletin.</p>
 </div></header>
-<div class="trust"><div class="tw"><span>Orijinal ürün</span><span>WhatsApp ile sipariş</span><span>Havale / Nakit</span><span>İstanbul dışı 7-10 iş günü</span><span>2000 ₺ ve üzeri siparişte ücretsiz kargo</span></div></div>
+<div class="trust"><div class="tw"><span>Orijinal ürün</span><span>WhatsApp ile sipariş</span><span>Karekod / Havale / Nakit</span><span>İstanbul dışı 7-10 iş günü</span><span>2000 ₺ ve üzeri siparişte ücretsiz kargo</span></div></div>
 <div class="hfoot"><div class="hw2">Birçok üründe klor, amonyak, fosfat ve paraben bulunmaz; vegan sertifikalı seçenekler vardır. Ürün etiketlerinde ve ürün sayfalarında belirtildiği şekilde; ayrıntı için ürün detayına bakınız.</div></div>
 <div class="layout">
 <aside id="side" aria-label="Kategoriler"></aside>
@@ -223,7 +223,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   <div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Ürün ara… (örn. sabun, çamaşır, banyo)" autocomplete="off" enterkeyhint="search"></div>
   <button id="bopen" class="bundle"><span class="bt">Kendi paketini oluştur</span><span class="bs2">İstediğin 3 ürünü seç, paket fiyatında %10 indirim kazan</span><span class="bgo">Paketi oluştur →</span></button>
   <div class="list" id="list"></div>
-  <p class="note">Fiyatlar birim fiyattır (KDV dahil). Ödeme: havale/EFT veya nakit. <b>2000 TL ve üzeri siparişlerde kargo ücretsizdir.</b> <b>İstanbul dışı siparişlerde ödeme yalnızca havale/EFT ile yapılır; ürünler 7-10 iş gününde teslim edilir.</b> <a href="#" id="alink" style="color:var(--brand);font-weight:700">Hakkımızda</a> · Yeni ürünler talebe göre eklenir; aradığınız ürün yoksa sipariş notuna yazabilirsiniz.</p>
+  <p class="note">Fiyatlar birim fiyattır (KDV dahil). Ödeme: karekod, havale/EFT veya nakit. <b>2000 TL ve üzeri siparişlerde kargo ücretsizdir.</b> <b>İstanbul dışı siparişlerde ödeme yalnızca karekod / havale (EFT) ile yapılır; ürünler 7-10 iş gününde teslim edilir.</b> <a href="#" id="alink" style="color:var(--brand);font-weight:700">Hakkımızda</a> · Yeni ürünler talebe göre eklenir; aradığınız ürün yoksa sipariş notuna yazabilirsiniz.</p>
 </main>
 </div>
 <footer class="foot" id="contact">
@@ -261,7 +261,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       <li>Aloe vera, yeşil çay gibi bitkisel içerikli ürünler de bulunur (ürün detayına bakınız)</li>
     </ul>
     <h3>Teslimat ve ödeme</h3>
-    <p>İstanbul dışı siparişlerde ödeme yalnızca havale/EFT ile yapılır; ürünler 7-10 iş gününde teslim edilir. Sorularınız için WhatsApp'tan bize yazabilirsiniz.</p>
+    <p>İstanbul dışı siparişlerde ödeme yalnızca karekod / havale (EFT) ile yapılır; ürünler 7-10 iş gününde teslim edilir. Sorularınız için WhatsApp'tan bize yazabilirsiniz.</p>
   </div>
   <div class="actions"><button class="btn ghost" id="aclose">Kapat</button><a class="btn wa" id="awa" target="_blank" rel="noopener" href="#">💬 WhatsApp'tan yaz</a></div>
 </dialog>
@@ -308,9 +308,9 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   <label class="l" for="ph">Telefon</label><input id="ph" inputmode="tel" autocomplete="tel">
   <label class="l" for="ad">Teslimat adresi / not</label><textarea id="ad" rows="3"></textarea>
   <label class="l">Ödeme yöntemi</label>
-  <div class="pay"><label><input type="radio" name="pay" value="Havale / EFT" checked> Havale / EFT</label><label><input type="radio" name="pay" value="Nakit"> Nakit (teslimatta)</label></div>
+  <div class="pay"><label><input type="radio" name="pay" value="Karekod / Havale" checked> Karekod / Havale (EFT)</label><label><input type="radio" name="pay" value="Nakit"> Nakit (teslimatta)</label></div>
   <div id="payinfo" style="color:var(--muted);font-size:13px;margin-top:8px"></div>
-  <div style="color:#0f7a5a;font-size:13px;margin-top:6px;font-weight:600">🚚 İstanbul dışı siparişlerde yalnızca havale/EFT geçerlidir; teslimat 7-10 iş günüdür.</div>
+  <div style="color:#0f7a5a;font-size:13px;margin-top:6px;font-weight:600">🚚 İstanbul dışı siparişlerde yalnızca karekod / havale (EFT) geçerlidir; teslimat 7-10 iş günüdür.</div>
   <div class="actions">
     <button class="btn ghost" id="close">← Sepete dön</button>
     <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp ile gönder</a>
@@ -492,7 +492,7 @@ function message(){
   return t;
 }
 function payInfo(){
-  $("#payinfo").textContent = pay()==="Nakit" ? "Nakit ödeme yalnızca İstanbul içi teslimatta geçerlidir. Ödemeyi teslimatta nakit yaparsınız. Siparişiniz WhatsApp ile bize ulaşır." : "Siparişiniz WhatsApp ile bize ulaşır; havale için IBAN bilgisi siparişiniz onaylandıktan sonra WhatsApp'tan size iletilir.";
+  $("#payinfo").textContent = pay()==="Nakit" ? "Nakit ödeme yalnızca İstanbul içi teslimatta geçerlidir. Ödemeyi teslimatta nakit yaparsınız. Siparişiniz WhatsApp ile bize ulaşır." : "Siparişiniz WhatsApp ile bize ulaşır; ödeme için tutarınıza özel karekod (veya IBAN bilgisi) siparişiniz onaylandıktan sonra WhatsApp'tan size iletilir. Bankanızın mobil uygulamasıyla karekodu okutarak ödeyebilirsiniz.";
 }
 function dialogSum(){
   payInfo();
