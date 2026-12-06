@@ -638,7 +638,7 @@ const AERR={EMAIL_EXISTS:"Bu e-posta ile zaten üyelik var. Giriş yapın.",INVA
 async function authCall(kind,body){
   const r=await fetch(FB_AUTH+kind+"?key="+FB_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   const j=await r.json();
-  if(!r.ok){ const code=((j.error||{}).message||"").split(" ")[0]; throw new Error(AERR[code]||AERR[Object.keys(AERR).find(k=>code.indexOf(k)===0)]||"İşlem yapılamadı, tekrar deneyin."); }
+  if(!r.ok){ const code=((j.error||{}).message||"").split(" ")[0]; throw new Error(AERR[code]||AERR[Object.keys(AERR).find(k=>code.indexOf(k)===0)]||(code==="OPERATION_NOT_ALLOWED"||code==="CONFIGURATION_NOT_FOUND"?"E-posta ile giriş henüz açık değil (yönetici ayarı gerekiyor). Kod: "+code:"İşlem yapılamadı, tekrar deneyin. (Kod: "+(code||j.error&&j.error.status||r.status)+")")); }
   return j;
 }
 function updHesap(){ const b=$("#hesap"); if(!b) return; b.textContent=AU&&MEM&&MEM.uid?"👤 "+String(MEM.n||"Hesabım").split(" ")[0]:(AU?"👤 Hesabım":"👤 Giriş yap"); }
@@ -692,7 +692,7 @@ $("#auth_go").onclick=async()=>{
     $("#auth_msg").textContent=""; $("#au_pw").value=""; $("#auth").close();
     if(authFrom==="checkout") goPay();
     else if(authFrom==="comment"){ const f=$("#pform"); if(f){ f.style.display="block"; } }
-  }catch(e){ m.style.color="#b42318"; m.textContent=e.message||"İşlem yapılamadı."; }
+  }catch(e){ m.style.color="#b42318"; m.textContent=(e.message==="fs"?"Bilgileriniz kaydedilemedi (kural hatası). Kod: "+((e.j&&e.j.error&&e.j.error.status)||e.status||""):e.message)||"İşlem yapılamadı."; }
   $("#auth_go").disabled=false;
 };
 /* Hesabım penceresi */
