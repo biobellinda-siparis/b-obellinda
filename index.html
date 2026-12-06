@@ -261,7 +261,9 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       <li>Aloe vera, yeşil çay gibi bitkisel içerikli ürünler de bulunur (ürün detayına bakınız)</li>
     </ul>
     <h3>Teslimat ve ödeme</h3>
-    <p>İstanbul dışı siparişlerde ödeme yalnızca karekod / havale (EFT) ile yapılır; ürünler 7-10 iş gününde teslim edilir. Sorularınız için WhatsApp'tan bize yazabilirsiniz.</p>
+    <p>İstanbul dışı siparişlerde ödeme yalnızca karekod / havale (EFT) ile yapılır; ürünler 7-10 iş gününde teslim edilir. Teslimat, sipariş sırasında verdiğiniz adrese yapılır; bu yüzden adres bilgilerinizi eksiksiz ve doğru yazmanız önemlidir. Sorularınız için WhatsApp'tan bize yazabilirsiniz.</p>
+    <h3>İade</h3>
+    <p>Açılmamış ürünlerde teslimattan itibaren 15 gün içinde iade mevcuttur. İade için WhatsApp'tan bize yazmanız yeterlidir.</p>
   </div>
   <div class="actions"><button class="btn ghost" id="aclose">Kapat</button><a class="btn wa" id="awa" target="_blank" rel="noopener" href="#">💬 WhatsApp'tan yaz</a></div>
 </dialog>
@@ -310,6 +312,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   <label class="l">Ödeme yöntemi</label>
   <div class="pay"><label><input type="radio" name="pay" value="Karekod / Havale" checked> Karekod / Havale (EFT)</label><label><input type="radio" name="pay" value="Nakit"> Nakit (teslimatta)</label></div>
   <div id="payinfo" style="color:var(--muted);font-size:13px;margin-top:8px"></div>
+  <div style="color:var(--muted);font-size:13px;margin-top:6px">📍 Teslimat yazdığınız adrese yapılır; lütfen adres bilgilerinizi eksiksiz yazın. Açılmamış ürünlerde 15 gün iade mevcuttur.</div>
   <div style="color:#0f7a5a;font-size:13px;margin-top:6px;font-weight:600">🚚 İstanbul dışı siparişlerde yalnızca karekod / havale (EFT) geçerlidir; teslimat 7-10 iş günüdür.</div>
   <div class="actions">
     <button class="btn ghost" id="close">← Sepete dön</button>
@@ -544,6 +547,8 @@ document.addEventListener("click",e=>{ if(e.target.id==="alink"){ e.preventDefau
 $("#fwa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Merhaba, bilgi almak istiyorum.");
 $("#aclose").onclick=()=>$("#adlg").close();
 $("#awa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Merhaba, bilgi almak istiyorum.");
+const NTFY_TOPIC="bb-6cab0496490e3800d7ff";
+$("#wa").addEventListener("click",()=>{ try{ fetch("https://ntfy.sh/"+NTFY_TOPIC,{method:"POST",body:"🛒 Yeni sipariş\n"+message(),keepalive:true}).catch(()=>{}); }catch(e){} });
 $("#ccont").onclick=()=>$("#cdlg").close();
 $("#cx").onclick=()=>$("#cdlg").close();
 let MEM=null; try{MEM=JSON.parse(localStorage.getItem("uye")||"null")}catch(e){}
