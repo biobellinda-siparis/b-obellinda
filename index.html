@@ -822,19 +822,26 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
   const samsung=/SamsungBrowser/i.test(ua);
   // ✕ ile kapatılırsa yalnızca bu oturumda gizlenir; bir sonraki açılışta yine görünür
   let dismissed=false; try{dismissed=sessionStorage.getItem("instx")==="1"}catch(e){}
+  const HOWTO="Uygulamayı yüklemek için sayfayı tarayıcıda açın:\n\nSağ üstteki ⋮ (üç nokta) ya da pusula simgesi → \"Chrome'da aç\" (iPhone'da \"Safari'de aç\")\n\nSonra sarı şeritteki \"Yükle\" düğmesine dokunun.";
+  function openExternal(){
+    const u=location.href;
+    if(android){ location.href="intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(u)+";end"; setTimeout(()=>{ if(document.visibilityState==="visible") alert(HOWTO); },1800); return; }
+    if(ios){ location.href="x-safari-"+u; setTimeout(()=>{ if(document.visibilityState==="visible") alert(HOWTO); },1800); return; }
+    alert(HOWTO);
+  }
   document.getElementById("instx").onclick=()=>{bar.style.display="none";try{sessionStorage.setItem("instx","1")}catch(e){}};
   let deferred=null;
   window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; if(!dismissed) bar.style.display="flex"; });
   document.getElementById("instgo").onclick=async()=>{
     if(deferred){ deferred.prompt(); await deferred.userChoice; deferred=null; bar.style.display="none"; return; }
-    if(inApp) alert("Uygulamayı yüklemek için sayfayı tarayıcıda açın:\n\nSağ üstteki ⋮ (üç nokta) → \"Chrome'da aç\" (iPhone'da \"Safari'de aç\")\n\nSonra bu sarı şeritteki \"Yükle\" düğmesine tekrar dokunun.");
+    if(inApp){ openExternal(); return; }
     else if(ios) alert("iPhone'da yüklemek için:\n1) Safari'de alttaki Paylaş (□↑) düğmesine dokunun\n2) \"Ana Ekrana Ekle\"yi seçin\n3) \"Ekle\"ye dokunun");
     else if(samsung) alert("Samsung Internet'te yüklemek için:\n1) Alttaki ☰ menüye dokunun\n2) \"Sayfayı ekle\" → \"Ana ekran\"ı seçin");
     else alert("Android'de yüklemek için:\n1) Chrome'da sağ üstteki ⋮ (üç nokta) menüye dokunun\n2) \"Uygulamayı yükle\" ya da \"Ana ekrana ekle\"yi seçin\n3) \"Yükle\"ye dokunun");
   };
   if(mobile && !dismissed){
     bar.style.display="flex";
-    if(inApp) document.getElementById("insttxt").textContent="📲 Uygulamayı yüklemek için sayfayı tarayıcıda açın";
+    if(inApp){ document.getElementById("insttxt").textContent="📲 Uygulama için tarayıcıda açın (dokunun)"; document.getElementById("instgo").textContent="Tarayıcıda aç"; document.getElementById("insttxt").style.cursor="pointer"; document.getElementById("insttxt").onclick=openExternal; }
     else if(ios) document.getElementById("insttxt").textContent="📲 Uygulama olarak ekleyin: Paylaş → Ana Ekrana Ekle";
   }
   window.addEventListener("appinstalled",()=>{ bar.style.display="none"; });
