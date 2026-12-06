@@ -550,7 +550,13 @@ function openInfo(id){
 }
 $("#list").addEventListener("click",e=>{ const f=e.target.closest("[data-fav]"); if(f){ toggleFav(f.dataset.fav); return; } if(e.target.closest("button")) return; const i=e.target.closest("[data-info]"); if(i) openInfo(i.dataset.info); });
 $("#px").onclick=()=>$("#pdlg").close();
-$("#side").addEventListener("click",e=>{ if(e.target.closest("[data-about]")){ $("#adlg").showModal(); $("#adlg").scrollTop=0; return; } const b=e.target.closest("[data-cat]"); if(!b) return; curCat=b.dataset.cat; render(); window.scrollTo({top:0,behavior:"smooth"});});
+function goList(){
+  const side=$("#side"), l=$("#list"); if(!l) return;
+  const bar=(window.innerWidth<760&&side)?side.offsetHeight:12;
+  const top=l.getBoundingClientRect().top+window.pageYOffset-bar-10;
+  window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+}
+$("#side").addEventListener("click",e=>{ if(e.target.closest("[data-about]")){ $("#adlg").showModal(); $("#adlg").scrollTop=0; return; } const b=e.target.closest("[data-cat]"); if(!b) return; curCat=b.dataset.cat; render(); goList();});
 $("#q").addEventListener("input",e=>{qry=e.target.value; render();});
 
 function cartView(){
@@ -793,8 +799,8 @@ function bView(){
   $("#bs").innerHTML=n<3?`<b>${n}/3 ürün seçildi.</b> ${3-n} ürün daha seç.`+(n?` <span style="color:var(--muted)">(şu an ${fmt(sub)})</span>`:""):`<b>3/3 ürün seçildi.</b><br>Ayrı ayrı ${fmt(sub)} yerine paketle <b style="color:#0f7a5a">${fmt(bPrice(sub))}</b> (%10 indirim)`;
   $("#bok").disabled=n!==3;
 }
-$("#hgo").onclick=()=>{ curCat="all"; render(); $("#list").scrollIntoView({behavior:"smooth",block:"start"}); };
-$("#hpk").onclick=()=>{ curCat="paket"; render(); $("#list").scrollIntoView({behavior:"smooth",block:"start"}); };
+$("#hgo").onclick=()=>{ curCat="all"; render(); goList(); };
+$("#hpk").onclick=()=>{ curCat="paket"; render(); goList(); };
 $("#bopen").onclick=()=>{BSEL={};$("#bq").value="";bView();$("#bdlg").showModal();$("#bdlg").scrollTop=0;};
 $("#bx").onclick=()=>$("#bdlg").close();
 $("#bq").addEventListener("input",bView);
@@ -855,7 +861,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 render();
 (function(){ let seen=false; try{seen=localStorage.getItem("ann1")==="1"}catch(e){}
   const done=()=>{ try{localStorage.setItem("ann1","1")}catch(e){} $("#ann").close(); };
-  $("#annX").onclick=done; $("#annGo").onclick=()=>{ done(); curCat="paket"; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+  $("#annX").onclick=done; $("#annGo").onclick=()=>{ done(); curCat="paket"; render(); goList(); };
   if(!seen) setTimeout(()=>{ try{$("#ann").showModal()}catch(e){} },600); })();
 </script>
 </body>
