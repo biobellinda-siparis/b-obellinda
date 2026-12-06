@@ -2,7 +2,7 @@
 // Sayfa (index.html) her açılışta önce internetten alınır: sitede yaptığınız
 // değişiklikler müşterinin uygulamasına kendiliğinden gelir, yeniden yükleme gerekmez.
 // İnternet yoksa son kaydedilen sürüm açılır.
-const CACHE = "biobellinda-v3";
+const CACHE = "biobellinda-v4";
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

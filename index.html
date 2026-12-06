@@ -552,9 +552,15 @@ $("#list").addEventListener("click",e=>{ const f=e.target.closest("[data-fav]");
 $("#px").onclick=()=>$("#pdlg").close();
 function goList(){
   const side=$("#side"), l=$("#list"); if(!l) return;
-  const bar=(window.innerWidth<760&&side)?side.offsetHeight:12;
-  const top=l.getBoundingClientRect().top+window.pageYOffset-bar-10;
-  window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+  const place=()=>{
+    const bar=(window.innerWidth<760&&side)?side.offsetHeight:12;
+    const top=l.getBoundingClientRect().top+window.pageYOffset-bar-8;
+    window.scrollTo(0,Math.max(0,top));
+  };
+  place();
+  requestAnimationFrame(place);
+  setTimeout(place,120);
+  setTimeout(place,400);
 }
 $("#side").addEventListener("click",e=>{ if(e.target.closest("[data-about]")){ $("#adlg").showModal(); $("#adlg").scrollTop=0; return; } const b=e.target.closest("[data-cat]"); if(!b) return; curCat=b.dataset.cat; render(); goList();});
 $("#q").addEventListener("input",e=>{qry=e.target.value; render();});
