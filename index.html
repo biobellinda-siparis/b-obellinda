@@ -210,7 +210,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 </style>
 </head>
 <body>
-<header class="hero"><div class="hw">
+<header class="hero"><button id="hesap" type="button" style="position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:3;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer">👤 Giriş yap</button><div class="hw">
   <div class="brandtop">BIOBELLINDA</div>
   <h1>Doğa dostu, etkili ve temiz formüller</h1>
   <p>Orijinal BioBellinda ürünleri. Ürünleri seçin, siparişinizi WhatsApp'tan iletin.</p>
@@ -293,6 +293,23 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   <p style="color:#555;margin:0 0 14px">Hediye sabunlu ikili paketler ve avantajlı fırsat paketleri yayında. Hediyeni kaçırma!</p>
   <button class="btn dark" id="annGo" style="width:100%">Paketleri gör →</button>
   <button class="btn ghost" id="annX" style="width:100%;margin-top:8px">Sonra</button>
+</dialog>
+<dialog id="auth" style="max-width:370px;border:0;border-radius:20px;padding:22px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="auth_t" style="margin:0">Giriş yap</h2><button id="auth_x" type="button" aria-label="Kapat" style="border:0;background:var(--soft,#eee);width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;color:inherit">✕</button></div>
+  <p id="auth_info" style="color:#555;margin:8px 0 10px;font-size:14px"></p>
+  <div style="display:flex;gap:6px;margin-bottom:8px"><button class="btn ghost" id="auth_tab_in" type="button" style="flex:1;padding:10px">Giriş</button><button class="btn ghost" id="auth_tab_up" type="button" style="flex:1;padding:10px">Üye ol</button></div>
+  <div id="auth_up_f" style="display:none"><label class="l" for="au_ad">Adınız Soyadınız</label><input id="au_ad" autocomplete="name"><label class="l" for="au_tel">Telefon</label><input id="au_tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></div>
+  <label class="l" for="au_em">E-posta</label><input id="au_em" type="email" autocomplete="email" inputmode="email">
+  <label class="l" for="au_pw">Şifre (en az 6 karakter)</label><input id="au_pw" type="password" autocomplete="current-password">
+  <div id="auth_msg" style="font-size:13px;margin-top:6px;min-height:16px;color:#b42318"></div>
+  <button class="btn dark" id="auth_go" type="button" style="width:100%;margin-top:6px">Giriş yap</button>
+  <button class="btn ghost" id="auth_forgot" type="button" style="width:100%;margin-top:8px">Şifremi unuttum</button>
+  <button class="btn ghost" id="auth_guest" type="button" style="width:100%;margin-top:8px;display:none">Üye olmadan devam et</button>
+  <p style="color:#777;font-size:12px;margin:10px 0 0">Üye olarak bilgileriniz yalnızca siparişlerinizi ve hesabınızı yönetmek için saklanır.</p>
+</dialog>
+<dialog id="acc" style="max-width:420px;border:0;border-radius:20px;padding:20px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">👤 Hesabım</h2><button id="acc_x" type="button" aria-label="Kapat" style="border:0;background:var(--soft,#eee);width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;color:inherit">✕</button></div>
+  <div id="acc_body" style="margin-top:10px"></div>
 </dialog>
 <dialog id="lg" style="max-width:360px;border:0;border-radius:20px;padding:22px">
   <h2 style="margin:0 0 4px">Giriş yapın</h2>
@@ -518,10 +535,10 @@ function openInfo(id){
     +(d.f&&d.f.length?`<h3>Özellikler</h3><ul>${d.f.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"")
     +(d.k?`<h3>Kullanım</h3><p>${esc(d.k)}</p>`:"")
     +(d.w?`<div class="warn">⚠️ ${esc(d.w)}</div>`:"")
-    +`<h3>Yorumlar</h3><div class="cm" id="cm">`+((COMMENTS[id]||[]).map(c=>`<div class="one"><b>${esc(c.ad)}</b>${esc(c.yorum)}</div>`).join("")||`<div class="empty">Henüz yorum yok. İlk yorumu siz yazın!</div>`)+`</div><div id="pform" style="display:none;margin-top:10px"><input id="cad" maxlength="40" placeholder="Adınız" autocomplete="name"><textarea id="cyz" rows="3" maxlength="500" placeholder="Yorumunuz" style="margin-top:6px"></textarea><button class="btn dark" id="cgonder" type="button" style="margin-top:6px;width:100%">Yorumu gönder</button><div id="cmsg" style="font-size:13px;margin-top:6px"></div></div>`
+    +`<h3>Yorumlar</h3><div class="cm" id="cm">`+((COMMENTS[id]||[]).map(c=>`<div class="one"><b>${esc(c.ad)}</b>${esc(c.yorum)}</div>`).join("")||`<div class="empty">Henüz yorum yok. İlk yorumu siz yazın!</div>`)+`</div><div id="pform" style="display:none;margin-top:10px"><textarea id="cyz" rows="3" maxlength="500" placeholder="Yorumunuz"></textarea><button class="btn dark" id="cgonder" type="button" style="margin-top:6px;width:100%">Yorumu gönder</button><div id="cmsg" style="font-size:13px;margin-top:6px"></div></div>`
     +`<div class="actions" style="justify-content:stretch;flex-wrap:nowrap;gap:6px;margin-top:10px"><button class="btn ghost" id="pfav" style="flex:1 1 auto;padding:12px 8px;font-size:14px;white-space:nowrap">${isFav(id)?"♥ Favori":"♡ Beğen"}</button><button class="btn wa" id="pyorum" type="button" style="flex:1 1 auto;padding:12px 8px;font-size:14px;white-space:nowrap;text-align:center">💬 Yorum yaz</button><button class="btn dark" id="padd" style="flex:1.3 1 auto;padding:12px 8px;font-size:14px;white-space:nowrap">+ Sepete ekle</button></div>`;
   $("#pfav").onclick=()=>toggleFav(id);
-  $("#pyorum").onclick=()=>{ const f=$("#pform"); f.style.display=f.style.display==="none"?"block":"none"; if(f.style.display==="block"){ f.scrollIntoView({behavior:"smooth",block:"center"}); } };
+  $("#pyorum").onclick=()=>{ if(!AU||!MEM||!MEM.uid){ $("#pdlg").close(); openAuth("comment","Yorum yazmak için giriş yapın ya da üye olun."); return; } const f=$("#pform"); f.style.display=f.style.display==="none"?"block":"none"; if(f.style.display==="block"){ f.scrollIntoView({behavior:"smooth",block:"center"}); } };
   $("#cgonder").onclick=()=>sendComment(id,x.n);
   loadComments(id);
   $("#padd").onclick=()=>{ if(curP){ cart[curP]=(cart[curP]||0)+1; render(); } $("#pdlg").close(); };
@@ -562,32 +579,195 @@ function loadComments(id){
   }).catch(()=>{});
 }
 function sendComment(id,name){
-  const ad=$("#cad").value.trim(), yz=$("#cyz").value.trim(), msg=$("#cmsg");
-  if(ad.length<2||yz.length<3){ msg.style.color="#b42318"; msg.textContent="Lütfen adınızı ve yorumunuzu yazın."; return; }
+  const yz=$("#cyz").value.trim(), msg=$("#cmsg");
+  if(!AU||!MEM||!MEM.uid){ msg.style.color="#b42318"; msg.textContent="Yorum yazmak için giriş yapın."; return; }
+  const ad=(MEM.n||"").trim();
+  if(ad.length<2||yz.length<3){ msg.style.color="#b42318"; msg.textContent="Lütfen yorumunuzu yazın (hesabınızda adınız kayıtlı olmalı)."; return; }
   let last=0; try{ last=Number(localStorage.getItem("ysn")||0); }catch(e){}
   if(Date.now()-last<30000){ msg.style.color="#b42318"; msg.textContent="Lütfen biraz bekleyip tekrar deneyin."; return; }
   $("#cgonder").disabled=true; msg.style.color="var(--muted)"; msg.textContent="Gönderiliyor…";
-  const f={urun:{stringValue:String(id).slice(0,60)},ad:{stringValue:ad.slice(0,40)},yorum:{stringValue:yz.slice(0,500)},tarih:{stringValue:new Date().toISOString()},onayli:{booleanValue:false}};
-  fetch(FB_BASE+"/yorumlar?key="+FB_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:f})})
-  .then(r=>{ if(!r.ok) throw new Error("x"); try{localStorage.setItem("ysn",String(Date.now()));}catch(e){}
-    msg.style.color="#0f7a5a"; msg.textContent="Teşekkürler! Yorumunuz alındı, onaylandıktan sonra yayınlanacaktır."; $("#cad").value=""; $("#cyz").value="";
+  fsReq("POST","/yorumlar",{fields:fsv({urun:String(id).slice(0,60),ad:ad.slice(0,40),yorum:yz.slice(0,500),tarih:new Date().toISOString(),onayli:false,uid:AU.uid})})
+  .then(()=>{ try{localStorage.setItem("ysn",String(Date.now()));}catch(e){}
+    msg.style.color="#0f7a5a"; msg.textContent="Teşekkürler! Yorumunuz alındı, onaylandıktan sonra yayınlanacaktır."; $("#cyz").value="";
     try{ fetch("https://ntfy.sh/"+NTFY_TOPIC,{method:"POST",body:"💬 Yeni yorum (onay bekliyor)\n"+name+"\n"+ad+": "+yz,keepalive:true}).catch(()=>{}); }catch(e){}
   }).catch(()=>{ msg.style.color="#b42318"; msg.textContent="Yorum gönderilemedi, lütfen tekrar deneyin."; })
   .finally(()=>{ $("#cgonder").disabled=false; });
 }
 const NTFY_TOPIC="bb-6cab0496490e3800d7ff";
-$("#wa").addEventListener("click",()=>{ try{ fetch("https://ntfy.sh/"+NTFY_TOPIC,{method:"POST",body:"🛒 Yeni sipariş\n"+message(),keepalive:true}).catch(()=>{}); }catch(e){} });
+$("#wa").addEventListener("click",()=>{ try{ if(typeof saveOrder==="function") saveOrder(); }catch(e){} try{ fetch("https://ntfy.sh/"+NTFY_TOPIC,{method:"POST",body:"🛒 Yeni sipariş\n"+message(),keepalive:true}).catch(()=>{}); }catch(e){} });
 $("#ccont").onclick=()=>$("#cdlg").close();
 $("#cx").onclick=()=>$("#cdlg").close();
 let MEM=null; try{MEM=JSON.parse(localStorage.getItem("uye")||"null")}catch(e){}
-function goPay(){ if(MEM){ if(!$("#nm").value) $("#nm").value=MEM.n; if(!$("#ph").value) $("#ph").value=MEM.p; } $("#cdlg").close(); dialogSum(); render(); $("#dlg").showModal(); }
-$("#cgo").onclick=()=>{ if(MEM){ goPay(); return; } $("#cdlg").close(); $("#lge").textContent=""; $("#lg").showModal(); };
+function goPay(){ if(MEM){ if(!$("#nm").value) $("#nm").value=MEM.n; if(!$("#ph").value) $("#ph").value=MEM.p; if(MEM.a&&!$("#ad").value) $("#ad").value=MEM.a; } $("#cdlg").close(); dialogSum(); render(); $("#dlg").showModal(); }
+$("#cgo").onclick=()=>{ if(MEM){ goPay(); return; } $("#cdlg").close(); openAuth("checkout","Üye olun ya da giriş yapın; bilgileriniz ve siparişleriniz kayıtlı kalsın."); };
 $("#lgx").onclick=()=>{ $("#lg").close(); cartView(); $("#cdlg").showModal(); };
 $("#lgok").onclick=()=>{ const n=$("#lgn").value.trim(), p=$("#lgp").value.replace(/\D/g,"");
   if(n.length<3||!n.includes(" ")){ $("#lge").textContent="Lütfen adınızı ve soyadınızı yazın."; return; }
   if(p.length<10){ $("#lge").textContent="Lütfen geçerli bir telefon numarası yazın."; return; }
   MEM={n:n,p:$("#lgp").value.trim()}; try{localStorage.setItem("uye",JSON.stringify(MEM))}catch(e){}
   $("#lg").close(); goPay(); };
+/* ===== Üyelik (Firebase Authentication + Firestore REST) ===== */
+const FB_AUTH="https://identitytoolkit.googleapis.com/v1/accounts:";
+let AU=null; try{AU=JSON.parse(localStorage.getItem("fbu")||"null")}catch(e){}
+let ADMIN=false, authFrom="";
+const saveAU=()=>{ try{ if(AU) localStorage.setItem("fbu",JSON.stringify(AU)); else localStorage.removeItem("fbu"); }catch(e){} };
+const fsv=o=>{ const f={}; for(const k in o){ const v=o[k]; f[k]=typeof v==="boolean"?{booleanValue:v}:typeof v==="number"?{doubleValue:v}:{stringValue:String(v)}; } return f; };
+const fsd=d=>{ const o={}, f=d.fields||{}; for(const k in f){ const v=f[k]; o[k]=v.stringValue!==undefined?v.stringValue:v.doubleValue!==undefined?v.doubleValue:v.integerValue!==undefined?Number(v.integerValue):v.booleanValue; } o._id=(d.name||"").split("/").pop(); return o; };
+async function tok(){
+  if(!AU) return null;
+  if(Date.now()<AU.exp-60000) return AU.id;
+  try{
+    const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+FB_KEY,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(AU.refresh)});
+    const j=await r.json(); if(!j.id_token) throw 0;
+    AU.id=j.id_token; AU.refresh=j.refresh_token||AU.refresh; AU.exp=Date.now()+Number(j.expires_in||3600)*1000; saveAU(); return AU.id;
+  }catch(e){ AU=null; ADMIN=false; saveAU(); updHesap(); return null; }
+}
+async function fsReq(method,path,body){
+  const t=await tok(); const h={"Content-Type":"application/json"}; if(t) h.Authorization="Bearer "+t;
+  const r=await fetch(FB_BASE+path+(path.indexOf("?")>-1?"&":"?")+"key="+FB_KEY,{method:method,headers:h,body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error("fs"),{status:r.status,j:j}); return j;
+}
+async function fsQuery(sq){
+  const t=await tok(); const h={"Content-Type":"application/json"}; if(t) h.Authorization="Bearer "+t;
+  const r=await fetch(FB_BASE+":runQuery?key="+FB_KEY,{method:"POST",headers:h,body:JSON.stringify({structuredQuery:sq})});
+  const j=await r.json(); if(!r.ok||!Array.isArray(j)) throw new Error("q");
+  return j.filter(x=>x.document).map(x=>fsd(x.document));
+}
+const eqF=(f,v)=>({fieldFilter:{field:{fieldPath:f},op:"EQUAL",value:typeof v==="boolean"?{booleanValue:v}:{stringValue:v}}});
+const AERR={EMAIL_EXISTS:"Bu e-posta ile zaten üyelik var. Giriş yapın.",INVALID_EMAIL:"E-posta adresi geçersiz.",WEAK_PASSWORD:"Şifre en az 6 karakter olmalı.",INVALID_LOGIN_CREDENTIALS:"E-posta veya şifre hatalı.",INVALID_PASSWORD:"E-posta veya şifre hatalı.",EMAIL_NOT_FOUND:"Bu e-posta ile üyelik bulunamadı.",TOO_MANY_ATTEMPTS_TRY_LATER:"Çok fazla deneme yapıldı, biraz sonra tekrar deneyin.",MISSING_PASSWORD:"Şifrenizi yazın."};
+async function authCall(kind,body){
+  const r=await fetch(FB_AUTH+kind+"?key="+FB_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json();
+  if(!r.ok){ const code=((j.error||{}).message||"").split(" ")[0]; throw new Error(AERR[code]||AERR[Object.keys(AERR).find(k=>code.indexOf(k)===0)]||"İşlem yapılamadı, tekrar deneyin."); }
+  return j;
+}
+function updHesap(){ const b=$("#hesap"); if(!b) return; b.textContent=AU&&MEM&&MEM.uid?"👤 "+String(MEM.n||"Hesabım").split(" ")[0]:(AU?"👤 Hesabım":"👤 Giriş yap"); }
+async function loadProfile(){
+  if(!AU) { updHesap(); return; }
+  try{
+    const d=await fsReq("GET","/uyeler/"+AU.uid);
+    const o=fsd(d); MEM={n:o.ad||"",p:o.telefon||"",a:o.adres||"",uid:AU.uid,email:AU.email};
+  }catch(e){ if(e.status===404){ MEM={n:"",p:"",a:"",uid:AU.uid,email:AU.email}; } }
+  try{ await fsReq("GET","/yonetici/"+AU.uid); ADMIN=true; }catch(e){ ADMIN=false; }
+  updHesap();
+}
+function openAuth(from,info){
+  authFrom=from||""; $("#auth_msg").textContent=""; $("#auth_info").textContent=info||"";
+  $("#auth_guest").style.display=from==="checkout"?"block":"none";
+  setAuthMode("in"); $("#auth").showModal();
+}
+function setAuthMode(m){
+  const up=m==="up"; $("#auth_up_f").style.display=up?"block":"none";
+  $("#auth_t").textContent=up?"Üye ol":"Giriş yap"; $("#auth_go").textContent=up?"Üye ol":"Giriş yap";
+  $("#auth_tab_in").style.background=up?"":"var(--brand)"; $("#auth_tab_in").style.color=up?"":"#fff";
+  $("#auth_tab_up").style.background=up?"var(--brand)":""; $("#auth_tab_up").style.color=up?"#fff":"";
+  $("#auth_go").dataset.m=m; $("#au_pw").autocomplete=up?"new-password":"current-password";
+}
+$("#auth_tab_in").onclick=()=>setAuthMode("in"); $("#auth_tab_up").onclick=()=>setAuthMode("up");
+$("#auth_x").onclick=()=>$("#auth").close();
+$("#auth_guest").onclick=()=>{ $("#auth").close(); $("#lge").textContent=""; $("#lg").showModal(); };
+$("#auth_forgot").onclick=async()=>{
+  const em=$("#au_em").value.trim(), m=$("#auth_msg");
+  if(!em){ m.style.color="#b42318"; m.textContent="Önce e-posta adresinizi yazın."; return; }
+  try{ await authCall("sendOobCode",{requestType:"PASSWORD_RESET",email:em}); m.style.color="#0f7a5a"; m.textContent="Şifre sıfırlama bağlantısı e-postanıza gönderildi."; }
+  catch(e){ m.style.color="#b42318"; m.textContent=e.message; }
+};
+$("#auth_go").onclick=async()=>{
+  const up=$("#auth_go").dataset.m==="up", m=$("#auth_msg"), em=$("#au_em").value.trim(), pw=$("#au_pw").value;
+  m.style.color="#b42318";
+  if(!em||!pw){ m.textContent="E-posta ve şifrenizi yazın."; return; }
+  let ad="",tel="";
+  if(up){ ad=$("#au_ad").value.trim(); tel=$("#au_tel").value.trim();
+    if(ad.length<3||ad.indexOf(" ")<0){ m.textContent="Lütfen adınızı ve soyadınızı yazın."; return; }
+    if(tel.replace(/\D/g,"").length<10){ m.textContent="Lütfen geçerli bir telefon numarası yazın."; return; } }
+  $("#auth_go").disabled=true; m.style.color="var(--muted)"; m.textContent="Lütfen bekleyin…";
+  try{
+    const j=await authCall(up?"signUp":"signInWithPassword",{email:em,password:pw,returnSecureToken:true});
+    AU={uid:j.localId,email:j.email,id:j.idToken,refresh:j.refreshToken,exp:Date.now()+Number(j.expiresIn||3600)*1000}; saveAU();
+    if(up){
+      await fsReq("PATCH","/uyeler/"+AU.uid,{fields:fsv({ad:ad,telefon:tel,adres:"",eposta:em,kayit:new Date().toISOString()})});
+      try{ fetch("https://ntfy.sh/"+NTFY_TOPIC,{method:"POST",body:"👤 Yeni üye\n"+ad+" · "+tel+" · "+em,keepalive:true}).catch(()=>{}); }catch(e){}
+    }
+    await loadProfile();
+    $("#auth_msg").textContent=""; $("#au_pw").value=""; $("#auth").close();
+    if(authFrom==="checkout") goPay();
+    else if(authFrom==="comment"){ const f=$("#pform"); if(f){ f.style.display="block"; } }
+  }catch(e){ m.style.color="#b42318"; m.textContent=e.message||"İşlem yapılamadı."; }
+  $("#auth_go").disabled=false;
+};
+/* Hesabım penceresi */
+const tl=n=>fmt(Number(n)||0);
+const dt=s=>{ try{ return new Date(s).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } };
+async function openAcc(){
+  if(!AU){ openAuth(""); return; }
+  renderAcc(); $("#acc").showModal();
+  loadMyOrders(); if(ADMIN) loadAdmin();
+}
+function renderAcc(){
+  const m=MEM||{n:"",p:"",a:"",email:AU?AU.email:""};
+  $("#acc_body").innerHTML=`<div style="color:#555;font-size:13px;margin-bottom:6px">${esc(AU?AU.email:"")}</div>
+  <label class="l" for="ac_ad">Adınız Soyadınız</label><input id="ac_ad" value="${esc(m.n)}" autocomplete="name">
+  <label class="l" for="ac_tel">Telefon</label><input id="ac_tel" value="${esc(m.p)}" inputmode="tel" autocomplete="tel">
+  <label class="l" for="ac_adr">Teslimat adresi</label><textarea id="ac_adr" rows="3" autocomplete="street-address">${esc(m.a)}</textarea>
+  <div id="ac_msg" style="font-size:13px;margin-top:6px;min-height:16px"></div>
+  <div style="display:flex;gap:8px;margin-top:6px"><button class="btn dark" id="ac_save" type="button" style="flex:1">Kaydet</button><button class="btn ghost" id="ac_out" type="button" style="flex:1">Çıkış yap</button></div>
+  <h3 style="margin:16px 0 6px">Siparişlerim</h3><div id="ac_orders" style="font-size:13.5px;color:var(--muted)">Yükleniyor…</div>
+  ${ADMIN?`<h3 style="margin:18px 0 6px;color:var(--brand)">🛠 Yönetim</h3><div id="ac_admin" style="font-size:13.5px">Yükleniyor…</div>`:""}`;
+  $("#ac_save").onclick=async()=>{
+    const n=$("#ac_ad").value.trim(), p=$("#ac_tel").value.trim(), a=$("#ac_adr").value.trim(), m=$("#ac_msg");
+    if(n.length<3){ m.style.color="#b42318"; m.textContent="Adınızı ve soyadınızı yazın."; return; }
+    try{
+      await fsReq("PATCH","/uyeler/"+AU.uid,{fields:fsv({ad:n,telefon:p,adres:a,eposta:AU.email,kayit:(MEM&&MEM.kayit)||new Date().toISOString()})});
+      MEM={n:n,p:p,a:a,uid:AU.uid,email:AU.email}; updHesap(); m.style.color="#0f7a5a"; m.textContent="Bilgileriniz kaydedildi.";
+    }catch(e){ m.style.color="#b42318"; m.textContent="Kaydedilemedi, tekrar deneyin."; }
+  };
+  $("#ac_out").onclick=()=>{ AU=null; ADMIN=false; MEM=null; saveAU(); try{localStorage.removeItem("uye")}catch(e){} updHesap(); $("#acc").close(); };
+}
+async function loadMyOrders(){
+  const box=$("#ac_orders"); if(!box||!AU) return;
+  try{
+    const l=(await fsQuery({from:[{collectionId:"siparisler"}],where:eqF("uid",AU.uid),limit:50})).sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih)));
+    box.innerHTML=l.length?l.map(o=>`<div style="background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0;color:var(--ink)"><b>${dt(o.tarih)}</b> · ${tl(o.toplam)} · <span style="color:var(--brand)">${esc(o.durum||"Yeni")}</span><div style="color:var(--muted);font-size:12.5px;margin-top:2px;white-space:pre-line">${esc(String(o.mesaj||"").split("\n").filter(x=>x.charAt(0)==="•").join("\n"))}</div></div>`).join(""):"Henüz kayıtlı siparişiniz yok.";
+  }catch(e){ box.textContent="Siparişler yüklenemedi."; }
+}
+async function loadAdmin(){
+  const box=$("#ac_admin"); if(!box) return;
+  try{
+    const [us,os,cs]=await Promise.all([
+      fsQuery({from:[{collectionId:"uyeler"}],limit:1000}),
+      fsQuery({from:[{collectionId:"siparisler"}],limit:200}),
+      fsQuery({from:[{collectionId:"yorumlar"}],where:eqF("onayli",false),limit:100})]);
+    os.sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih)));
+    const ST=["Yeni","Hazırlanıyor","Kargolandı","Teslim edildi"];
+    box.innerHTML=`<div style="display:flex;gap:8px"><div style="flex:1;background:var(--soft);border-radius:10px;padding:10px;text-align:center"><b style="font-size:22px">${us.length}</b><div style="color:var(--muted);font-size:12px">Üye</div></div><div style="flex:1;background:var(--soft);border-radius:10px;padding:10px;text-align:center"><b style="font-size:22px">${os.length}</b><div style="color:var(--muted);font-size:12px">Kayıtlı sipariş</div></div><div style="flex:1;background:var(--soft);border-radius:10px;padding:10px;text-align:center"><b style="font-size:22px">${cs.length}</b><div style="color:var(--muted);font-size:12px">Bekleyen yorum</div></div></div>
+    <h4 style="margin:12px 0 4px">Bekleyen yorumlar</h4>${cs.length?cs.map(c=>`<div style="background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0"><b>${esc(c.ad)}</b> <span style="color:var(--muted)">(${esc(c.urun)})</span><div>${esc(c.yorum)}</div><div style="display:flex;gap:6px;margin-top:6px"><button class="btn dark" data-ok="${esc(c._id)}" type="button" style="padding:8px 12px;font-size:13px">Onayla</button><button class="btn ghost" data-del="${esc(c._id)}" type="button" style="padding:8px 12px;font-size:13px">Sil</button></div></div>`).join(""):'<div style="color:var(--muted)">Bekleyen yorum yok.</div>'}
+    <h4 style="margin:12px 0 4px">Son siparişler</h4>${os.slice(0,15).map(o=>`<div style="background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0"><b>${esc(o.ad)}</b> · ${esc(o.tel)} · ${tl(o.toplam)}<div style="color:var(--muted);font-size:12px">${dt(o.tarih)} · ${esc(o.odeme)}</div><div style="color:var(--muted);font-size:12.5px;white-space:pre-line">${esc(String(o.mesaj||"").split("\n").filter(x=>x.charAt(0)==="•"||x.indexOf("Adres")===0).join("\n"))}</div><select data-st="${esc(o._id)}" style="margin-top:6px;width:100%">${ST.map(s=>`<option${s===o.durum?" selected":""}>${s}</option>`).join("")}</select></div>`).join("")||'<div style="color:var(--muted)">Kayıtlı sipariş yok.</div>'}
+    <h4 style="margin:12px 0 4px">Üyeler</h4>${us.map(u=>`<div style="padding:4px 0;border-bottom:1px solid var(--line)">${esc(u.ad)} · ${esc(u.telefon)}<div style="color:var(--muted);font-size:12px">${esc(u.eposta)}</div></div>`).join("")}`;
+  }catch(e){ box.textContent="Yönetim verileri yüklenemedi."; }
+}
+$("#acc_body").addEventListener("click",async e=>{
+  const ok=e.target.closest("[data-ok]"), del=e.target.closest("[data-del]");
+  try{
+    if(ok){ await fsReq("PATCH","/yorumlar/"+ok.dataset.ok+"?updateMask.fieldPaths=onayli",{fields:{onayli:{booleanValue:true}}}); loadAdmin(); }
+    if(del){ await fsReq("DELETE","/yorumlar/"+del.dataset.del); loadAdmin(); }
+  }catch(x){}
+});
+$("#acc_body").addEventListener("change",async e=>{
+  const s=e.target.closest("[data-st]"); if(!s) return;
+  try{ await fsReq("PATCH","/siparisler/"+s.dataset.st+"?updateMask.fieldPaths=durum",{fields:{durum:{stringValue:s.value}}}); }catch(x){}
+});
+$("#acc_x").onclick=()=>$("#acc").close();
+$("#hesap").onclick=()=>{ if(AU) openAcc(); else openAuth(""); };
+async function saveOrder(){
+  if(!AU||!MEM||!MEM.uid) return;
+  try{
+    const lines=PRODUCTS.filter(x=>cart[x.id]); if(!lines.length) return;
+    const C=calc(lines);
+    await fsReq("POST","/siparisler",{fields:fsv({uid:AU.uid,ad:($("#nm").value.trim()||MEM.n||"").slice(0,60),tel:($("#ph").value.trim()||MEM.p||"").slice(0,20),adres:$("#ad").value.trim().slice(0,400),mesaj:message().slice(0,3000),toplam:C.tot,odeme:pay(),tarih:new Date().toISOString(),durum:"Yeni"})});
+  }catch(e){}
+}
+updHesap(); if(AU) loadProfile();
+
 $("#open").onclick=()=>{ cartView(); $("#cdlg").showModal(); };
 $("#close").onclick=()=>{ $("#dlg").close(); cartView(); $("#cdlg").showModal(); };
 ["nm","ph","ad"].forEach(i=>$("#"+i).addEventListener("input",()=>{dialogSum();render();}));
