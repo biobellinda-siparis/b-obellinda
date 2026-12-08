@@ -292,10 +292,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 </dialog>
 
 <dialog id="ann" style="max-width:340px;text-align:center;border:0;border-radius:20px;padding:22px">
-  <div style="font-size:42px">🎁</div>
-  <h2 style="margin:6px 0">Yeni avantajlı paketler eklendi!</h2>
-  <p style="color:#555;margin:0 0 14px">Hediye sabunlu ikili paketler ve avantajlı fırsatlar sizi bekliyor. Paketleri keşfedin!</p>
-  <button class="btn dark" id="annGo" style="width:100%">Paketleri gör →</button>
+  <div style="font-size:42px">🔥</div>
+  <h2 style="margin:6px 0">ProBioPlus Probiyotikli Temizleyici indirimde!</h2>
+  <p style="color:#555;margin:0 0 14px"><s>599,99 ₺</s> → <b>379,99 ₺</b><br>Faydalı bakteriler içeren probiyotikli yüzey temizleyici, şimdi çok daha uygun.</p>
+  <button class="btn dark" id="annGo" style="width:100%">İndirimi gör →</button>
   <button class="btn ghost" id="annX" style="width:100%;margin-top:8px">Sonra</button>
 </dialog>
 <dialog id="auth" style="max-width:370px;border:0;border-radius:20px;padding:22px">
@@ -354,7 +354,7 @@ const PRODUCTS = [
   {id:"ik_genel", n:"İkili Paket: Genel Temizlik (Çiçek Kokulu) x2 + Hediye 20 g Kolajen Sabun", s:"2 ürün + hediye sabun", p:679.99, c:"#14916b", img:"img/ik_genel.jpg", d:"Ayrı ayrı 699,98 ₺ iken paketle 679,99 ₺"},
   {id:"ik_firin", n:"İkili Paket: Doğal Fırın ve Yanmış Yağ Temizleyici x2 + Hediye 20 g Kolajen Sabun", s:"2 ürün + hediye sabun", p:559.99, c:"#14916b", img:"img/ik_firin.jpg", d:"Ayrı ayrı 579,98 ₺ iken paketle 559,99 ₺"},
   {id:"ik_mineralli", n:"İkili Paket: Doğal Mineralli Krem Temizleyici x2 + Hediye 20 g Kolajen Sabun", s:"2 ürün + hediye sabun", p:579.99, c:"#14916b", img:"img/ik_mineralli.jpg", d:"Ayrı ayrı 599,98 ₺ iken paketle 579,99 ₺"},
-  {id:"probio", n:"ProBioPlus Probiyotikli Temizleyici", s:"700 ml", p:599.99, c:"#0f9a73", img:"img/probio.jpg", d:"Yeni! Faydalı bakteriler (probiyotik) içeren doğal probiyotikli yüzey temizleyici."},
+  {id:"probio", n:"ProBioPlus Probiyotikli Temizleyici", s:"700 ml", p:379.99, c:"#0f9a73", img:"img/probio.jpg", d:"Yeni! Faydalı bakteriler (probiyotik) içeren doğal probiyotikli yüzey temizleyici."},
   {id:"p3x", n:"İkili 3X Paketi: Çamaşır Beyazlatıcı + Leke Çıkarıcı Sprey", s:"2 ürün", p:559.99, c:"#14916b", img:"img/p3x.jpg", d:"Ayrı ayrı 599,98 ₺ iken paketle 559,99 ₺"},
   {id:"sp3", n:"3'lü Sprey Paketi: Leke Çıkarıcı + Yağ & Kir + Duşakabin & Armatür", s:"3 sprey", p:829.99, c:"#14916b", img:"img/sp3.jpg", d:"Ayrı ayrı 902,97 ₺ iken paketle 829,99 ₺"},
   {id:"sp2", n:"İkili Sprey Paketi: Yağ & Kir + Pas & Kireç Temizleyici", s:"2 sprey", p:639.99, c:"#14916b", img:"img/sp2.jpg", d:"Ayrı ayrı 687,98 ₺ iken paketle 639,99 ₺"},
@@ -441,7 +441,8 @@ const CATS=[{k:"paket",t:"Paketler",i:"🎁",ids:["p3x","sp3","sp2","paket3","pa
  {k:"takviye",t:"Takviye Edici Gıda",i:"💊",ids:["corek","aspir","cvit","b12","ruseym","demir"]}
 ];
 let curCat="all", qry="";
-const LAUNCH=["probio","aha_bha"];
+const LAUNCH=["aha_bha"];
+const OLD={probio:599.99};
 const RANK={leke:1,camasir:2,wc:3,genel:4,firin:5,mineralli:6,yumusatici:7,matik:9,yagkir:10};
 const TOP=Object.keys(RANK).sort((a,b)=>RANK[a]-RANK[b]);
 // Müşteri yorumları: {urunId:[{ad:"A. Y.",yorum:"..."}]} — gerçek yorumlar geldikçe buraya eklenir
@@ -464,7 +465,7 @@ function itemHTML(x){
     const q=cart[x.id]||0;
     const pic = x.img ? `<img src="${x.img}" alt="${esc(x.n)}" loading="lazy">` : bottle(x.c);
     const ctrl = q ? `<div class="step"><button data-d="-1" data-id="${x.id}" aria-label="Azalt">−</button><b>${q}</b><button data-d="1" data-id="${x.id}" aria-label="Artır">+</button></div>` : `<button class="add" data-d="1" data-id="${x.id}">Sepete ekle</button>`;
-    return `<div class="item${q?" has":""}${LAUNCH.includes(x.id)?" launch":""}"><button class="heart${isFav(x.id)?" on":""}" data-fav="${x.id}" aria-label="Beğen">${isFav(x.id)?"♥":"♡"}</button><div class="pic" data-info="${x.id}">${pic}</div><div class="t">${LAUNCH.includes(x.id)?`<span class="badge lb">Yeni · Lansmana özel fiyat</span>`:(RANK[x.id]?`<span class="badge">#${RANK[x.id]} Çok satan</span>`:"")}<div class="n" data-info="${x.id}">BioBellinda ${esc(x.n)} <span class="more" data-info="${x.id}">Detay ›</span></div><div class="s">${esc(x.s)}</div><div class="d">${esc(x.d||"")}</div><div class="row"><div class="price">${fmt(x.p)}${LAUNCH.includes(x.id)?`<small class="lp">Lansmana özel fiyat</small>`:""}</div>${ctrl}</div></div></div>`;
+    return `<div class="item${q?" has":""}${LAUNCH.includes(x.id)?" launch":""}"><button class="heart${isFav(x.id)?" on":""}" data-fav="${x.id}" aria-label="Beğen">${isFav(x.id)?"♥":"♡"}</button><div class="pic" data-info="${x.id}">${pic}</div><div class="t">${OLD[x.id]?`<span class="badge lb">🔥 İndirimde</span>`:LAUNCH.includes(x.id)?`<span class="badge lb">Yeni · Lansmana özel fiyat</span>`:(RANK[x.id]?`<span class="badge">#${RANK[x.id]} Çok satan</span>`:"")}<div class="n" data-info="${x.id}">BioBellinda ${esc(x.n)} <span class="more" data-info="${x.id}">Detay ›</span></div><div class="s">${esc(x.s)}</div><div class="d">${esc(x.d||"")}</div><div class="row"><div class="price">${OLD[x.id]?`<s style="font-size:13px;color:#999;font-weight:500;margin-right:6px">${fmt(OLD[x.id])}</s>`:""}${fmt(x.p)}${OLD[x.id]?`<small class="lp">🔥 İndirim: ${fmt(OLD[x.id]-x.p)} kazanç</small>`:""}${LAUNCH.includes(x.id)?`<small class="lp">Lansmana özel fiyat</small>`:""}</div>${ctrl}</div></div></div>`;
 }
 var hadItems=false;
 function render(){
@@ -865,9 +866,9 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
   window.addEventListener("appinstalled",()=>{ bar.style.display="none"; });
 })();
 render();
-(function(){ let seen=false; try{seen=localStorage.getItem("ann1")==="1"}catch(e){}
-  const done=()=>{ try{localStorage.setItem("ann1","1")}catch(e){} $("#ann").close(); };
-  $("#annX").onclick=done; $("#annGo").onclick=()=>{ done(); curCat="paket"; render(); goList(); };
+(function(){ let seen=false; try{seen=localStorage.getItem("ann2")==="1"}catch(e){}
+  const done=()=>{ try{localStorage.setItem("ann2","1")}catch(e){} $("#ann").close(); };
+  $("#annX").onclick=done; $("#annGo").onclick=()=>{ done(); curCat="genel"; render(); goList(); };
   if(!seen) setTimeout(()=>{ try{$("#ann").showModal()}catch(e){} },600); })();
 </script>
 </body>
