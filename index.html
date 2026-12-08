@@ -896,7 +896,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 render();
 (function(){ let seen=false; try{seen=localStorage.getItem("ann2")==="1"}catch(e){}
   const done=()=>{ try{localStorage.setItem("ann2","1")}catch(e){} $("#ann").close(); };
-  $("#annX").onclick=done; $("#annBell").onclick=()=>enableNotif($("#annBmsg")); $("#annGo").onclick=()=>{ done(); curCat="genel"; render(); goList(); };
+  $("#annX").onclick=done; $("#annBell").onclick=()=>enableNotif($("#annBmsg")); $("#annGo").onclick=()=>{ done(); curCat="all"; qry="ProBioPlus"; try{$("#q").value=qry;}catch(e){} render(); goList(); };
   if(!seen) setTimeout(()=>{ try{$("#ann").showModal()}catch(e){} },600); })();
 </script>
 </body>
