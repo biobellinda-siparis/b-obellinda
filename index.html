@@ -466,7 +466,7 @@ function itemHTML(x){
     const q=cart[x.id]||0;
     const pic = x.img ? `<img src="${x.img}" alt="${esc(x.n)}" loading="lazy">` : bottle(x.c);
     const ctrl = q ? `<div class="step"><button data-d="-1" data-id="${x.id}" aria-label="Azalt">−</button><b>${q}</b><button data-d="1" data-id="${x.id}" aria-label="Artır">+</button></div>` : `<button class="add" data-d="1" data-id="${x.id}">Sepete ekle</button>`;
-    return `<div class="item${q?" has":""}${LAUNCH.includes(x.id)?" launch":""}"><button class="heart${isFav(x.id)?" on":""}" data-fav="${x.id}" aria-label="Beğen">${isFav(x.id)?"♥":"♡"}</button><div class="pic" data-info="${x.id}">${pic}</div><div class="t">${OLD[x.id]?`<span class="badge lb">🔥 İndirimde</span>`:LAUNCH.includes(x.id)?`<span class="badge lb">Yeni · Lansmana özel fiyat</span>`:(RANK[x.id]?`<span class="badge">#${RANK[x.id]} Çok satan</span>`:"")}<div class="n" data-info="${x.id}">BioBellinda ${esc(x.n)} <span class="more" data-info="${x.id}">Detay ›</span></div><div class="s">${esc(x.s)}</div><div class="d">${esc(x.d||"")}</div><div class="row"><div class="price">${OLD[x.id]?`<s style="font-size:13px;color:#999;font-weight:500;margin-right:6px">${fmt(OLD[x.id])}</s>`:""}${fmt(x.p)}${OLD[x.id]?`<small class="lp">🔥 İndirim: ${fmt(OLD[x.id]-x.p)} kazanç</small>`:""}${LAUNCH.includes(x.id)?`<small class="lp">Lansmana özel fiyat</small>`:""}</div>${ctrl}</div></div></div>`;
+    return `<div class="item${q?" has":""}${LAUNCH.includes(x.id)?" launch":""}"><button class="heart${isFav(x.id)?" on":""}" data-fav="${x.id}" aria-label="Beğen">${isFav(x.id)?"♥":"♡"}</button><div class="pic" data-info="${x.id}">${pic}</div><div class="t">${OLD[x.id]?`<span class="badge lb">🔥 İndirimde</span>`:LAUNCH.includes(x.id)?`<span class="badge lb">Yeni · Lansmana özel fiyat</span>`:(RANK[x.id]?`<span class="badge">#${RANK[x.id]} Çok satan</span>`:"")}<div class="n" data-info="${x.id}">BioBellinda ${esc(x.n)} <span class="more" data-info="${x.id}">Detay ›</span></div><div class="s">${esc(x.s)}</div><div class="d">${esc(x.d||"")}</div><div class="row"><div class="price">${OLD[x.id]?`<s style="display:block;font-size:13px;line-height:1.1;color:#999;font-weight:500">${fmt(OLD[x.id])}</s>`:""}${fmt(x.p)}${OLD[x.id]?`<small class="lp">🔥 İndirim: ${fmt(OLD[x.id]-x.p)} kazanç</small>`:""}${LAUNCH.includes(x.id)?`<small class="lp">Lansmana özel fiyat</small>`:""}</div>${ctrl}</div></div></div>`;
 }
 var hadItems=false;
 function render(){
@@ -477,7 +477,7 @@ function render(){
   let cats;
   if(words.length) cats=CATS;
   else if(VIRT[curCat]) cats=[VIRT[curCat]];
-  else if(curCat==="all") cats=[{k:"launch",t:"Lansman Ürünleri · Lansmana Özel Fiyatlar",i:"",ids:LAUNCH},{k:"feat",t:"En Çok Satanlar",i:"⭐",ids:FEAT}].concat(CATS.map(c=>({...c,ids:c.ids.filter(id=>!FEAT.includes(id)&&!LAUNCH.includes(id))})).filter(c=>c.ids.length));
+  else if(curCat==="all") cats=[{k:"sale",t:"🔥 İndirimdekiler",i:"",ids:Object.keys(OLD)},{k:"launch",t:"Lansman Ürünleri · Lansmana Özel Fiyatlar",i:"",ids:LAUNCH},{k:"feat",t:"En Çok Satanlar",i:"⭐",ids:FEAT}].concat(CATS.map(c=>({...c,ids:c.ids.filter(id=>!FEAT.includes(id)&&!LAUNCH.includes(id))})).filter(c=>c.ids.length));
   else cats=CATS.filter(c=>c.k===curCat);
   let html = cats.map(c=>{
     let items=c.ids.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
