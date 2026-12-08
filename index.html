@@ -296,6 +296,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   <h2 style="margin:6px 0">ProBioPlus Probiyotikli Temizleyici indirimde!</h2>
   <p style="color:#555;margin:0 0 14px"><s>599,99 ₺</s> → <b>379,99 ₺</b><br>Faydalı bakteriler içeren probiyotikli yüzey temizleyici, şimdi çok daha uygun.</p>
   <button class="btn dark" id="annGo" style="width:100%">İndirimi gör →</button>
+  <button class="btn ghost" id="annBell" style="width:100%;margin-top:8px">🔔 Bildirimleri aç</button><div id="annBmsg" style="font-size:12.5px;margin-top:6px"></div>
   <button class="btn ghost" id="annX" style="width:100%;margin-top:8px">Sonra</button>
 </dialog>
 <dialog id="auth" style="max-width:370px;border:0;border-radius:20px;padding:22px">
@@ -722,6 +723,31 @@ async function openAcc(){
   renderAcc(); $("#acc").showModal();
   loadMyOrders(); if(ADMIN) loadAdmin();
 }
+/* Telefon bildirimi (Firebase Cloud Messaging) */
+const VAPID="BIxiBSdSkMWah6KSra5AImxgh74WbBWJcZ2klkm07TAU3hhDUIyycOIE0Qn9EqzBXvhpWZtmy8_WxKfE_E5UVRQ";
+const FCM_CFG={apiKey:FB_KEY,projectId:FB_PID,messagingSenderId:"472263712752",appId:"1:472263712752:web:fb1ab60fe34b319f770735"};
+function loadJs(u){ return new Promise((ok,no)=>{ const e=document.createElement("script"); e.src=u; e.onload=ok; e.onerror=no; document.head.appendChild(e); }); }
+async function enableNotif(out){
+  const say=(t,c)=>{ if(out){ out.style.color=c||"#555"; out.textContent=t; } };
+  const ua=navigator.userAgent, ios=/iPad|iPhone|iPod/.test(ua), standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(/WhatsApp|FBAN|FBAV|Instagram|; wv\)/i.test(ua)){ say("Bildirim için siteyi Chrome/Safari'de açın.","#b45309"); try{openExternal();}catch(e){} return; }
+  if(ios && !standalone){ say("iPhone'da önce Paylaş → Ana Ekrana Ekle ile uygulamayı kurun, bildirimi oradan açın.","#b45309"); return; }
+  if(!("Notification" in window)||!("serviceWorker" in navigator)||!("PushManager" in window)){ say("Bu tarayıcı bildirimi desteklemiyor.","#b42318"); return; }
+  try{
+    say("Bildirim izni isteniyor…");
+    const perm=await Notification.requestPermission();
+    if(perm!=="granted"){ say("Bildirim izni verilmedi. Telefon ayarlarından izin verebilirsiniz.","#b42318"); return; }
+    await loadJs("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+    await loadJs("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
+    if(!firebase.apps.length) firebase.initializeApp(FCM_CFG);
+    const reg=await navigator.serviceWorker.ready;
+    const tk=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
+    if(!tk) throw new Error("token yok");
+    try{localStorage.setItem("fcm",tk);}catch(e){}
+    say("🔔 Bildirimler açık. Kampanyalardan haberdar olacaksınız.","#0f7a5a");
+    if(typeof ADMIN!=="undefined" && ADMIN && out){ const d=document.createElement("div"); d.style.cssText="word-break:break-all;font-size:11px;margin-top:6px;color:#555"; d.textContent="Test için token: "+tk; out.after(d); }
+  }catch(e){ say("Bildirim açılamadı, tekrar deneyin.","#b42318"); }
+}
 function renderAcc(){
   const m=MEM||{n:"",p:"",a:"",email:AU?AU.email:""};
   $("#acc_body").innerHTML=`<div style="color:#555;font-size:13px;margin-bottom:6px">${esc(AU?AU.email:"")}</div>
@@ -730,8 +756,10 @@ function renderAcc(){
   <label class="l" for="ac_adr">Teslimat adresi</label><textarea id="ac_adr" rows="3" autocomplete="street-address">${esc(m.a||"")}</textarea>
   <div id="ac_msg" style="font-size:13px;margin-top:6px;min-height:16px"></div>
   <div style="display:flex;gap:8px;margin-top:6px"><button class="btn dark" id="ac_save" type="button" style="flex:1">Kaydet</button><button class="btn ghost" id="ac_out" type="button" style="flex:1">Çıkış yap</button></div>
+  <button class="btn ghost" id="ac_bell" type="button" style="width:100%;margin-top:10px">🔔 Kampanya bildirimlerini aç</button><div id="ac_bmsg" style="font-size:13px;margin-top:4px"></div>
   <h3 style="margin:16px 0 6px">Siparişlerim</h3><div id="ac_orders" style="font-size:13.5px;color:var(--muted)">Yükleniyor…</div>
   ${ADMIN?`<h3 style="margin:18px 0 6px;color:var(--brand)">🛠 Yönetim</h3><div id="ac_admin" style="font-size:13.5px">Yükleniyor…</div>`:""}`;
+  $("#ac_bell").onclick=()=>enableNotif($("#ac_bmsg"));
   $("#ac_save").onclick=async()=>{
     const n=$("#ac_ad").value.trim(), p=$("#ac_tel").value.trim(), a=$("#ac_adr").value.trim(), m=$("#ac_msg");
     if(n.length<3){ m.style.color="#b42318"; m.textContent="Adınızı ve soyadınızı yazın."; return; }
@@ -868,7 +896,7 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 render();
 (function(){ let seen=false; try{seen=localStorage.getItem("ann2")==="1"}catch(e){}
   const done=()=>{ try{localStorage.setItem("ann2","1")}catch(e){} $("#ann").close(); };
-  $("#annX").onclick=done; $("#annGo").onclick=()=>{ done(); curCat="genel"; render(); goList(); };
+  $("#annX").onclick=done; $("#annBell").onclick=()=>enableNotif($("#annBmsg")); $("#annGo").onclick=()=>{ done(); curCat="genel"; render(); goList(); };
   if(!seen) setTimeout(()=>{ try{$("#ann").showModal()}catch(e){} },600); })();
 </script>
 </body>
